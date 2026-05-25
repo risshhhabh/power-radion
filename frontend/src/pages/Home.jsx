@@ -40,14 +40,14 @@ const Home = () => {
   );
 
   // Horizontal flow with arrow
-  const HFlow = ({ color = 'blue', label }) => {
+  const HFlow = ({ color = 'blue', label, direction = 'right' }) => {
     const colorMap = {
       blue: '#3b82f6',
       green: '#22c55e',
       orange: '#f97316'
     };
     return (
-      <div className="h-flow">
+      <div className={`h-flow h-flow-${direction}`}>
         {label && (
           <div className="h-flow-label" style={{ color: colorMap[color], borderColor: colorMap[color] }}>
             {label}
@@ -299,12 +299,12 @@ const Home = () => {
                     <div className="diagram-cell" style={{gridArea: 'flow2'}}><HFlow color="orange" label="DC" /></div>
                     <div className="diagram-cell" style={{gridArea: 'battery'}}><Battery count={3} label="Battery Bank" /></div>
                     
-                    {/* Row 2: Battery → down → Inverter → AC → Appliances */}
+                    {/* Row 2: Battery → DOWN to Inverter (directly below Battery) */}
                     <div className="diagram-cell" style={{gridArea: 'vflow'}}>
                       <VFlow color="orange" label="DC" />
                     </div>
                     <div className="diagram-cell" style={{gridArea: 'inv2'}}><Inverter /></div>
-                    <div className="diagram-cell" style={{gridArea: 'flow3'}}><HFlow color="green" label="AC" /></div>
+                    <div className="diagram-cell" style={{gridArea: 'flow3'}}><HFlow color="green" label="AC" direction="left" /></div>
                     <div className="diagram-cell" style={{gridArea: 'appliances'}}>
                       <div className="appliances-3d">
                         <div className="appliance fridge"></div>
