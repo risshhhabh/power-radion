@@ -8,15 +8,14 @@ import { Input } from '../components/ui/input';
 import { Label } from '../components/ui/label';
 import { companyInfo } from '../mock';
 
-// Constants from the calculator spec
+// Constants from the calculator spec v3
 const CONSTANTS = {
-  tariffLow: 6.00,        // ₹/unit (low end)
-  tariffHigh: 8.00,       // ₹/unit (high end)
-  peakSunHours: 5.0,      // hrs/day
-  performanceRatio: 0.80, // 80%
+  tariffLow: 8.00,            // ₹/unit (low end)
+  tariffHigh: 10.00,          // ₹/unit (high end)
+  unitsPerKWPerMonth: 120,    // 1 kW = 120 units/month (India benchmark)
   systemCostLowPerKW: 65000,  // ₹/kW
   systemCostHighPerKW: 80000, // ₹/kW
-  co2EmissionFactor: 0.82,    // kg CO2/unit
+  co2EmissionFactor: 0.82,    // kg CO2/unit (CEA 2023-24)
   treesCO2Absorption: 22,     // kg CO2/year/tree
   tariffInflationRate: 0.05,  // 5%/year
 };
@@ -49,7 +48,7 @@ const Calculator = () => {
   const [showResults, setShowResults] = useState(false);
 
   const bill = parseFloat(monthlyBill);
-  const isValidBill = !isNaN(bill) && bill >= 500;
+  const isValidBill = !isNaN(bill) && bill >= 500 && bill <= 5000000;
   const isHome = propertyType === 'home';
 
   useEffect(() => {
@@ -60,107 +59,86 @@ const Calculator = () => {
     }
   }, [isValidBill]);
 
-  // Calculate all results using memoization
+  // Calculate all results using v3 algorithm
   const results = useMemo(() => {
     if (!isValidBill) return null;
 
-    // System Size Calculation - returns a range
-    const unitsPerMonthLow = bill / CONSTANTS.tariffHigh;  // Higher tariff = fewer units
-    const dailyUnitsLow = unitsPerMonthLow / 30;
-    const rawKWLow = dailyUnitsLow / (CONSTANTS.peakSunHours * CONSTANTS.performanceRatio);
+    // STEP 1: Monthly Units Consumed
+    const unitsLow = bill / CONSTANTS.tariffHigh;   // higher tariff -> fewer units
+    const unitsHigh = bill / CONSTANTS.tariffLow;   // lower tariff -> more units
 
-    const unitsPerMonthHigh = bill / CONSTANTS.tariffLow;  // Lower tariff = more units
-    const dailyUnitsHigh = unitsPerMonthHigh / 30;
-    const rawKWHigh = dailyUnitsHigh / (CONSTANTS.peakSunHours * CONSTANTS.performanceRatio);
+    // STEP 2: System Size (round to nearest 0.5, min 1 kW)
+    const rawSizeLow = unitsLow / CONSTANTS.unitsPerKWPerMonth;
+    const rawSizeHigh = unitsHigh / CONSTANTS.unitsPerKWPerMonth;
+    const systemLow = Math.max(1, Math.round(rawSizeLow / 0.5) * 0.5);
+    const systemHigh = Math.max(1, Math.round(rawSizeHigh / 0.5) * 0.5);
 
-    // Round to nearest 0.5 kW, minimum 1 kW
-    let systemSizeLow = Math.max(1, Math.round(rawKWLow / 0.5) * 0.5);
-    let systemSizeHigh = Math.max(1, Math.round(rawKWHigh / 0.5) * 0.5);
+    // STEP 3: Annual Units Generated
+    const genLow = systemLow * CONSTANTS.unitsPerKWPerMonth * 12;
+    const genHigh = systemHigh * CONSTANTS.unitsPerKWPerMonth * 12;
 
-    // Display sizes (before capping for subsidy)
-    const displaySizeLow = systemSizeLow;
-    const displaySizeHigh = systemSizeHigh;
+    // STEP 4: Annual Savings
+    const savingsLow = genLow * CONSTANTS.tariffLow;     // low gen × low tariff
+    const savingsHigh = genHigh * CONSTANTS.tariffHigh;  // high gen × high tariff
 
-    // Cap at 3kW for residential subsidy calculation
-    let subsidySizeLow = systemSizeLow;
-    let subsidySizeHigh = systemSizeHigh;
-    if (isHome) {
-      subsidySizeLow = Math.min(systemSizeLow, 3);
-      subsidySizeHigh = Math.min(systemSizeHigh, 3);
-    }
+    // STEP 5: Gross System Cost
+    const costLow = systemLow * CONSTANTS.systemCostLowPerKW;
+    const costHigh = systemHigh * CONSTANTS.systemCostHighPerKW;
 
-    // Gross System Cost
-    const grossCostLow = displaySizeLow * CONSTANTS.systemCostLowPerKW;
-    const grossCostHigh = displaySizeHigh * CONSTANTS.systemCostHighPerKW;
-
-    // PM Surya Ghar Subsidy (residential only)
+    // STEP 6: PM Surya Ghar Subsidy (residential only, single value, use system_low - conservative)
     const calculateSubsidy = (kW) => {
-      if (kW <= 1) return kW * 30000;
-      if (kW <= 2) return 30000 + (kW - 1) * 30000;
-      if (kW <= 3) return 60000 + (kW - 2) * 18000;
-      return 78000;
+      if (kW < 1) return 30000;
+      if (kW === 1) return 30000;
+      if (kW < 2) return 30000 + (kW - 1) * 30000;  // linear 30k -> 60k
+      if (kW === 2) return 60000;
+      if (kW < 3) return 60000 + (kW - 2) * 18000;  // linear 60k -> 78k
+      return 78000; // flat cap at 3kW+
     };
+    const subsidy = isHome ? calculateSubsidy(systemLow) : 0;
 
-    const subsidyLow = isHome ? calculateSubsidy(subsidySizeLow) : 0;
-    const subsidyHigh = isHome ? calculateSubsidy(subsidySizeHigh) : 0;
+    // STEP 7: Net Cost
+    const netLow = costLow - subsidy;
+    const netHigh = costHigh - subsidy;
 
-    // Net Cost
-    const netCostLow = grossCostLow - subsidyLow;
-    const netCostHigh = grossCostHigh - subsidyHigh;
+    // STEP 8: Payback Period
+    const paybackLow = netLow / savingsHigh;   // best case
+    const paybackHigh = netHigh / savingsLow;  // worst case
 
-    // Annual Generation (use display sizes - actual system sizes)
-    const annualGenLow = displaySizeLow * CONSTANTS.peakSunHours * 365 * CONSTANTS.performanceRatio;
-    const annualGenHigh = displaySizeHigh * CONSTANTS.peakSunHours * 365 * CONSTANTS.performanceRatio;
-
-    // Annual Savings
-    const annualSavingsLow = annualGenLow * CONSTANTS.tariffLow;
-    const annualSavingsHigh = annualGenHigh * CONSTANTS.tariffHigh;
-
-    // Payback Period
-    const paybackLow = netCostLow / annualSavingsHigh;
-    const paybackHigh = netCostHigh / annualSavingsLow;
-
-    // 25-Year Cumulative Savings with 5% inflation
-    const calc25YearSavings = (annualSavings) => {
+    // STEP 9: 25-Year Total Savings with 5% tariff growth
+    const calc25YearTotal = (annualSavings) => {
       let total = 0;
-      let current = annualSavings;
-      for (let year = 1; year <= 25; year++) {
-        total += current;
-        current *= (1 + CONSTANTS.tariffInflationRate);
+      let yearSavings = annualSavings;
+      for (let y = 1; y <= 25; y++) {
+        total += yearSavings;
+        yearSavings *= (1 + CONSTANTS.tariffInflationRate);
       }
       return total;
     };
+    const total25Low = calc25YearTotal(savingsLow) - netHigh;   // conservative pairing
+    const total25High = calc25YearTotal(savingsHigh) - netLow;  // optimistic pairing
 
-    const totalSavings25Low = calc25YearSavings(annualSavingsLow);
-    const totalSavings25High = calc25YearSavings(annualSavingsHigh);
-
-    // Net Gain (conservative pairing)
-    const netGainLow = totalSavings25Low - netCostHigh;
-    const netGainHigh = totalSavings25High - netCostLow;
-
-    // Environmental Impact
-    const avgSystemSize = (displaySizeLow + displaySizeHigh) / 2;
-    const avgAnnualUnits = avgSystemSize * CONSTANTS.peakSunHours * 365 * CONSTANTS.performanceRatio;
-    const annualCO2Avoided = avgAnnualUnits * CONSTANTS.co2EmissionFactor;
-    const annualTrees = Math.round(annualCO2Avoided / CONSTANTS.treesCO2Absorption);
+    // STEP 10: CO2 & Trees
+    const avgKW = (systemLow + systemHigh) / 2;
+    const annualUnits = avgKW * CONSTANTS.unitsPerKWPerMonth * 12;
+    const co2Kg = annualUnits * CONSTANTS.co2EmissionFactor;
+    const trees = Math.round(co2Kg / CONSTANTS.treesCO2Absorption);
 
     return {
-      displaySizeLow,
-      displaySizeHigh,
-      grossCostLow,
-      grossCostHigh,
-      subsidyLow,
-      subsidyHigh,
-      netCostLow,
-      netCostHigh,
-      annualSavingsLow,
-      annualSavingsHigh,
+      systemLow,
+      systemHigh,
+      costLow,
+      costHigh,
+      subsidy,
+      netLow,
+      netHigh,
+      savingsLow,
+      savingsHigh,
       paybackLow,
       paybackHigh,
-      netGainLow,
-      netGainHigh,
-      annualCO2Avoided,
-      annualTrees,
+      total25Low,
+      total25High,
+      co2Kg,
+      trees,
       isLargeBill: bill > 500000,
     };
   }, [bill, isHome, isValidBill]);
@@ -169,11 +147,10 @@ const Calculator = () => {
     if (!results) return;
     const phoneNumber = companyInfo.whatsapp.replace(/[^0-9]/g, '');
     const message = encodeURIComponent(
-      `Hi! I checked the SRC Powertech Solar Calculator.\n` +
-      `My monthly bill: ₹${bill}\n` +
-      `Property: ${isHome ? 'Residential' : 'Commercial'}\n` +
-      `Estimated system: ${results.displaySizeLow.toFixed(1)}–${results.displaySizeHigh.toFixed(1)} kW\n\n` +
-      `Please send me a detailed quote.`
+      `Hi! I used your Solar Calculator. ` +
+      `My monthly bill is ₹${bill}. ` +
+      `Recommended system: ${results.systemLow.toFixed(1)}–${results.systemHigh.toFixed(1)} kW. ` +
+      `Please advise.`
     );
     window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
   };
@@ -230,10 +207,16 @@ const Calculator = () => {
                         data-testid="monthly-bill-input"
                       />
                     </div>
-                    {monthlyBill && !isValidBill && (
+                    {monthlyBill && bill < 500 && (
                       <div className="flex items-center gap-2 mt-2 text-red-600 text-sm">
                         <AlertCircle size={14} />
-                        Please enter a bill of at least ₹500
+                        Please enter at least ₹500
+                      </div>
+                    )}
+                    {monthlyBill && bill > 5000000 && (
+                      <div className="flex items-center gap-2 mt-2 text-red-600 text-sm">
+                        <AlertCircle size={14} />
+                        Maximum ₹50,00,000 (50 lakh)
                       </div>
                     )}
                     <p className="text-sm text-gray-500 mt-2">Minimum ₹500</p>
@@ -286,12 +269,18 @@ const Calculator = () => {
                       Recommended System
                     </div>
                     <div className="text-6xl md:text-8xl font-bold text-primary mb-2" data-testid="system-size-result">
-                      {formatRange(results.displaySizeLow, results.displaySizeHigh, (n) => `${n.toFixed(1)}`)}
+                      {formatRange(results.systemLow, results.systemHigh, (n) => `${n.toFixed(1)}`)}
                     </div>
                     <div className="text-2xl text-gray-600 font-light">kW Solar System</div>
                     <p className="text-sm text-gray-500 mt-4 max-w-xl mx-auto">
-                      Estimated solar system size based on your electricity usage
+                      Estimated system size based on your electricity usage
                     </p>
+                    {results.isLargeBill && (
+                      <div className="mt-4 inline-block px-4 py-2 bg-amber-50 border border-amber-200 rounded-lg text-sm text-amber-800">
+                        <AlertCircle size={14} className="inline mr-1" />
+                        Large system — a professional site assessment is recommended for accurate sizing.
+                      </div>
+                    )}
                   </CardContent>
                 </Card>
 
@@ -307,7 +296,7 @@ const Calculator = () => {
                         <div className="text-sm font-semibold text-gray-500 uppercase tracking-wide">Annual Savings</div>
                       </div>
                       <div className="text-2xl md:text-3xl font-bold text-gray-900 mb-1" data-testid="annual-savings-result">
-                        {formatRange(results.annualSavingsLow, results.annualSavingsHigh, formatCurrency)}
+                        {formatRange(results.savingsLow, results.savingsHigh, formatCurrency)} <span className="text-base font-normal text-gray-500">/year</span>
                       </div>
                       <p className="text-sm text-gray-500">Estimated savings per year</p>
                     </CardContent>
@@ -325,47 +314,32 @@ const Calculator = () => {
                       <div className="text-2xl md:text-3xl font-bold text-gray-900 mb-1" data-testid="payback-period-result">
                         {results.paybackLow.toFixed(1)} – {results.paybackHigh.toFixed(1)} years
                       </div>
-                      <p className="text-sm text-gray-500">Time to recover investment</p>
+                      <p className="text-sm text-gray-500">Time to recover your investment</p>
                       {(results.paybackLow > 10 || results.paybackHigh > 10) && (
-                        <p className="text-xs text-gray-500 mt-3 italic bg-gray-50 p-2 rounded">
-                          Longer payback likely due to lower consumption. Solar still recommended for long-term energy independence and rising tariffs.
+                        <p className="text-xs text-gray-600 mt-3 italic bg-blue-50 p-2 rounded">
+                          Solar still saves significantly over 25 years as tariffs rise.
                         </p>
                       )}
                     </CardContent>
                   </Card>
 
-                  {/* System Cost */}
-                  <Card className="hover:shadow-xl transition-shadow border-l-4 border-l-gray-500">
-                    <CardContent className="p-6">
-                      <div className="flex items-center gap-3 mb-3">
-                        <div className="w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center">
-                          <IndianRupee className="text-gray-700" size={24} />
-                        </div>
-                        <div className="text-sm font-semibold text-gray-500 uppercase tracking-wide">System Cost</div>
-                      </div>
-                      <div className="text-2xl md:text-3xl font-bold text-gray-900 mb-1" data-testid="gross-cost-result">
-                        {formatRange(results.grossCostLow, results.grossCostHigh, formatCurrency)}
-                      </div>
-                      <p className="text-sm text-gray-500">Before subsidy</p>
-                    </CardContent>
-                  </Card>
-
                   {/* Subsidy - Residential only */}
                   {isHome && (
-                    <Card className="hover:shadow-xl transition-shadow border-l-4 border-l-amber-500">
+                    <Card className="hover:shadow-xl transition-shadow border-l-4 border-l-amber-500 bg-gradient-to-br from-amber-50/50 to-white">
                       <CardContent className="p-6">
                         <div className="flex items-center gap-3 mb-3">
-                          <div className="w-12 h-12 rounded-full bg-amber-50 flex items-center justify-center">
+                          <div className="w-12 h-12 rounded-full bg-amber-100 flex items-center justify-center">
                             <span className="text-amber-600 text-xl font-bold">₹</span>
                           </div>
                           <div className="text-sm font-semibold text-gray-500 uppercase tracking-wide">Govt Subsidy</div>
                         </div>
                         <div className="text-2xl md:text-3xl font-bold text-amber-600 mb-1" data-testid="subsidy-result">
-                          {formatRange(results.subsidyLow, results.subsidyHigh, formatCurrency)}
+                          Upto {formatCurrency(results.subsidy)}
                         </div>
-                        <p className="text-sm text-gray-700 font-medium">PM Surya Ghar Muft Bijli Yojana</p>
-                        <p className="text-xs text-gray-500 mt-1">
-                          Residential on-grid systems only via MNRE-approved vendors
+                        <p className="text-sm text-gray-700 font-medium">PM Surya Ghar Muft Bijli Yojana (Central Govt)</p>
+                        <p className="text-sm text-gray-600 mt-1">₹30,000 available in Uttar Pradesh via UPNEDA</p>
+                        <p className="text-xs text-gray-500 mt-2 italic">
+                          For residential on-grid systems via MNRE-approved vendors only
                         </p>
                       </CardContent>
                     </Card>
@@ -376,36 +350,36 @@ const Calculator = () => {
                     <CardContent className="p-6">
                       <div className="flex items-center gap-3 mb-3">
                         <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
-                          <Zap className="text-primary" size={24} />
+                          <IndianRupee className="text-primary" size={24} />
                         </div>
                         <div className="text-sm font-semibold text-gray-500 uppercase tracking-wide">Net Cost</div>
                       </div>
                       <div className="text-2xl md:text-3xl font-bold text-primary mb-1" data-testid="net-cost-result">
-                        {formatRange(results.netCostLow, results.netCostHigh, formatCurrency)}
+                        {formatRange(results.netLow, results.netHigh, formatCurrency)}
                       </div>
                       <p className="text-sm text-gray-500">
-                        {isHome ? 'After subsidy deduction' : 'Full system cost'}
+                        {isHome ? 'After subsidy deduction' : 'Total system cost'}
                       </p>
                     </CardContent>
                   </Card>
 
-                  {/* 25-Year Net Gain */}
+                  {/* 25-Year Total Savings */}
                   <Card className="hover:shadow-xl transition-shadow border-l-4 border-l-emerald-500 bg-gradient-to-br from-emerald-50/50 to-white">
                     <CardContent className="p-6">
                       <div className="flex items-center gap-3 mb-3">
                         <div className="w-12 h-12 rounded-full bg-emerald-100 flex items-center justify-center">
                           <TrendingDown className="text-emerald-600 rotate-180" size={24} />
                         </div>
-                        <div className="text-sm font-semibold text-gray-500 uppercase tracking-wide">25-Year Net Gain</div>
+                        <div className="text-sm font-semibold text-gray-500 uppercase tracking-wide">25-Year Total Savings</div>
                       </div>
                       <div className="text-2xl md:text-3xl font-bold text-emerald-700 mb-1" data-testid="net-gain-result">
-                        ₹{formatRange(results.netGainLow, results.netGainHigh, formatLakhs)}
+                        ₹{formatRange(results.total25Low, results.total25High, formatLakhs)}
                       </div>
-                      <p className="text-sm text-gray-500">Total savings after recovering investment</p>
+                      <p className="text-sm text-gray-500">Total savings after recovering full investment</p>
                     </CardContent>
                   </Card>
 
-                  {/* Environmental Impact - spans full width */}
+                  {/* Environmental Banner - spans full width */}
                   <Card className="md:col-span-2 lg:col-span-3 hover:shadow-xl transition-shadow border-l-4 border-l-green-600 bg-gradient-to-r from-green-50 to-emerald-50">
                     <CardContent className="p-8">
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
@@ -416,7 +390,7 @@ const Calculator = () => {
                           <div>
                             <div className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-1">CO₂ Avoided</div>
                             <div className="text-3xl font-bold text-gray-900" data-testid="co2-avoided-result">
-                              {formatIndianNumber(results.annualCO2Avoided)} kg
+                              {formatIndianNumber(results.co2Kg)} kg
                             </div>
                             <p className="text-sm text-gray-500">per year</p>
                           </div>
@@ -426,31 +400,17 @@ const Calculator = () => {
                             <Trees className="text-emerald-600" size={32} />
                           </div>
                           <div>
-                            <div className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-1">Equivalent Trees Planted</div>
+                            <div className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-1">Equivalent to Planting</div>
                             <div className="text-3xl font-bold text-gray-900" data-testid="trees-result">
-                              {formatIndianNumber(results.annualTrees)}
+                              {formatIndianNumber(results.trees)} trees
                             </div>
-                            <p className="text-sm text-gray-500">trees per year</p>
+                            <p className="text-sm text-gray-500">every year</p>
                           </div>
                         </div>
                       </div>
                     </CardContent>
                   </Card>
                 </div>
-
-                {/* Large Bill Warning */}
-                {results.isLargeBill && (
-                  <Card className="border-2 border-amber-200 bg-amber-50">
-                    <CardContent className="p-6">
-                      <div className="flex items-start gap-3">
-                        <AlertCircle className="text-amber-600 flex-shrink-0 mt-0.5" size={20} />
-                        <p className="text-sm text-amber-900">
-                          <strong>Large commercial system detected.</strong> A site assessment is strongly recommended for accurate sizing and tailored pricing.
-                        </p>
-                      </div>
-                    </CardContent>
-                  </Card>
-                )}
 
                 {/* CTA Button */}
                 <div className="text-center pt-4">
@@ -510,22 +470,22 @@ const Calculator = () => {
               {[
                 {
                   title: 'System Size',
-                  desc: 'Calculated based on your monthly consumption. 1 kW system generates approximately 4-5 units per day with 80% performance ratio.',
+                  desc: 'Calculated based on your monthly consumption. 1 kW solar system generates approximately 120 units per month in India.',
                   icon: <Zap size={20} />
                 },
                 {
                   title: 'Government Subsidy',
-                  desc: 'Under PM Surya Ghar Yojana: ₹30,000/kW for first 2kW, then ₹18,000/kW. Maximum ₹78,000 for 3kW+ systems (residential only).',
+                  desc: 'Under PM Surya Ghar Yojana: ₹30,000 for 1kW, ₹60,000 for 2kW, maximum ₹78,000 for 3kW+ systems. Residential only.',
                   icon: <span className="font-bold">₹</span>
                 },
                 {
                   title: 'Payback Period',
-                  desc: 'Time required to recover your investment through electricity bill savings. Typically 3-5 years for residential systems with subsidy.',
+                  desc: 'Time required to recover your investment through electricity bill savings. Typically 3-6 years for residential systems with subsidy.',
                   icon: <Calendar size={20} />
                 },
                 {
-                  title: '25-Year Net Gain',
-                  desc: 'Total savings over the warranty period of solar panels, accounting for 5% annual electricity tariff inflation.',
+                  title: '25-Year Total Savings',
+                  desc: 'Total savings over panel warranty period, accounting for 5% annual electricity tariff inflation in India.',
                   icon: <TrendingDown size={20} />
                 },
               ].map((item, i) => (
