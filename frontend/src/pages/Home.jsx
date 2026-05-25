@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronRight, ArrowRight } from 'lucide-react';
 import { Button } from '../components/ui/button';
@@ -22,8 +22,8 @@ const Home = () => {
   }, []);
 
   // Reusable Sun component
-  const SunIllustration = () => (
-    <div className="sun-illustration">
+  const SunIllustration = ({ className = '' }) => (
+    <div className={`sun-illustration ${className}`}>
       <div className="sun-core"></div>
       <div className="sun-ray sun-ray-1"></div>
       <div className="sun-ray sun-ray-2"></div>
@@ -32,7 +32,7 @@ const Home = () => {
     </div>
   );
 
-  // Reusable Solar Panels component
+  // Reusable Solar Panels
   const SolarPanels = () => (
     <div className="solar-panels-3d">
       <div className="panel panel-1"></div>
@@ -42,8 +42,8 @@ const Home = () => {
     </div>
   );
 
-  // Animated flow line with arrow
-  const FlowLine = ({ direction = 'right', color = 'blue', label, dual = false }) => {
+  // Flow line with arrow particles (horizontal)
+  const FlowLine = ({ color = 'blue', label }) => {
     const colorMap = {
       blue: { bg: '#3b82f6', shadow: 'rgba(59, 130, 246, 0.5)' },
       green: { bg: '#22c55e', shadow: 'rgba(34, 197, 94, 0.5)' },
@@ -52,7 +52,7 @@ const Home = () => {
     const c = colorMap[color];
     
     return (
-      <div className={`flow-line-container flow-${direction}`}>
+      <div className="flow-line-container">
         {label && (
           <div className="flow-label-bubble" style={{ color: c.bg, borderColor: c.bg }}>
             {label}
@@ -66,6 +66,28 @@ const Home = () => {
       </div>
     );
   };
+
+  // Utility Meter Box (replaces grid tower)
+  const UtilityMeter = ({ label = 'Power Grid' }) => (
+    <div className="utility-meter-3d">
+      <div className="meter-body">
+        <div className="meter-display">
+          <div className="meter-screen">
+            <div className="meter-digit">2</div>
+            <div className="meter-digit">4</div>
+            <div className="meter-digit">7</div>
+            <div className="meter-unit">kWh</div>
+          </div>
+        </div>
+        <div className="meter-label-text">GRID</div>
+        <div className="meter-indicator-row">
+          <div className="meter-led active"></div>
+          <div className="meter-led active"></div>
+        </div>
+      </div>
+      <div className="component-label">{label}</div>
+    </div>
+  );
 
   return (
     <div className="min-h-screen bg-white overflow-hidden">
@@ -113,7 +135,7 @@ const Home = () => {
         </div>
       </section>
 
-      {/* System Types Section - All 3 Stacked Vertically */}
+      {/* System Types Section */}
       <section className="py-20 md:py-32 bg-gradient-to-b from-white to-gray-50">
         <div className="container mx-auto px-4">
           <div className="text-center mb-20 fade-in-up">
@@ -167,13 +189,10 @@ const Home = () => {
                   <div className="system-illustration ongrid-illustration">
                     <SunIllustration />
                     
-                    <div className="system-stage stage-1">
+                    {/* Top row: Panels → Inverter → Home */}
+                    <div className="ongrid-top-row">
                       <SolarPanels />
-                    </div>
-
-                    <FlowLine direction="right" color="blue" label="DC" />
-
-                    <div className="system-stage stage-2">
+                      <FlowLine color="blue" label="DC" />
                       <div className="inverter-3d">
                         <div className="inverter-body">
                           <div className="inverter-screen">
@@ -186,11 +205,7 @@ const Home = () => {
                         </div>
                         <div className="component-label">Inverter</div>
                       </div>
-                    </div>
-
-                    <FlowLine direction="right" color="green" label="AC" />
-
-                    <div className="system-stage stage-3">
+                      <FlowLine color="green" label="AC" />
                       <div className="home-3d">
                         <div className="home-roof"></div>
                         <div className="home-body">
@@ -203,18 +218,43 @@ const Home = () => {
                       </div>
                     </div>
 
-                    {/* Bottom row - Grid connection */}
-                    <div className="grid-connection-row">
-                      <FlowLine direction="down-curve" color="green" label="Net Metering" />
-                      <div className="power-grid-3d">
-                        <div className="grid-tower">
-                          <div className="grid-line"></div>
-                          <div className="grid-line"></div>
-                          <div className="grid-line"></div>
-                        </div>
-                        <div className="grid-pulse"></div>
-                        <div className="component-label">Power Grid</div>
-                      </div>
+                    {/* SVG for bidirectional Grid connection */}
+                    <svg className="ongrid-connector-svg" viewBox="0 0 700 200" preserveAspectRatio="none">
+                      <defs>
+                        <marker id="arrowGreen1" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+                          <path d="M0,0 L0,6 L9,3 z" fill="#22c55e"/>
+                        </marker>
+                        <marker id="arrowGreen2" markerWidth="10" markerHeight="10" refX="1" refY="3" orient="auto" markerUnits="strokeWidth">
+                          <path d="M9,0 L9,6 L0,3 z" fill="#22c55e"/>
+                        </marker>
+                      </defs>
+                      {/* Curved line from Inverter going down then right to Grid */}
+                      <path 
+                        d="M 350,10 Q 350,100 500,140 L 590,140" 
+                        stroke="#22c55e" 
+                        strokeWidth="2.5" 
+                        fill="none" 
+                        strokeDasharray="6,4"
+                        markerEnd="url(#arrowGreen1)"
+                      />
+                      <path 
+                        d="M 590,160 L 500,160 Q 350,120 350,30" 
+                        stroke="#22c55e" 
+                        strokeWidth="2.5" 
+                        fill="none" 
+                        strokeDasharray="6,4"
+                        markerEnd="url(#arrowGreen2)"
+                        opacity="0.7"
+                      />
+                      {/* Label */}
+                      <foreignObject x="380" y="80" width="160" height="30">
+                        <div className="svg-label-bubble">Net Metering ↔</div>
+                      </foreignObject>
+                    </svg>
+
+                    {/* Grid utility meter at bottom right */}
+                    <div className="ongrid-grid-position">
+                      <UtilityMeter label="Power Grid" />
                     </div>
                   </div>
                 </div>
@@ -230,13 +270,10 @@ const Home = () => {
                   <div className="system-illustration offgrid-illustration">
                     <SunIllustration />
                     
-                    <div className="system-stage stage-1">
+                    {/* Top row: Panels → MPPT Controller → Battery Bank */}
+                    <div className="offgrid-top-row">
                       <SolarPanels />
-                    </div>
-
-                    <FlowLine direction="right" color="blue" label="DC" />
-
-                    <div className="system-stage stage-2">
+                      <FlowLine color="blue" label="DC" />
                       <div className="charge-controller-3d">
                         <div className="controller-body">
                           <div className="controller-display">
@@ -246,29 +283,25 @@ const Home = () => {
                           </div>
                           <div className="controller-text">MPPT</div>
                         </div>
-                        <div className="component-label">Controller</div>
+                        <div className="component-label">MPPT Controller</div>
                       </div>
-                    </div>
-
-                    <FlowLine direction="right" color="orange" label="DC" />
-
-                    <div className="system-stage stage-3">
+                      <FlowLine color="orange" label="DC" />
                       <div className="battery-bank-3d">
-                        <div className="battery battery-1">
+                        <div className="battery">
                           <div className="battery-terminal plus">+</div>
                           <div className="battery-body">
                             <div className="battery-level"></div>
                           </div>
                           <div className="battery-terminal minus">−</div>
                         </div>
-                        <div className="battery battery-2">
+                        <div className="battery">
                           <div className="battery-terminal plus">+</div>
                           <div className="battery-body">
                             <div className="battery-level"></div>
                           </div>
                           <div className="battery-terminal minus">−</div>
                         </div>
-                        <div className="battery battery-3">
+                        <div className="battery">
                           <div className="battery-terminal plus">+</div>
                           <div className="battery-body">
                             <div className="battery-level"></div>
@@ -279,22 +312,40 @@ const Home = () => {
                       </div>
                     </div>
 
-                    {/* Bottom row - Inverter to Appliances */}
-                    <div className="bottom-row">
-                      <div className="inverter-3d small-inverter">
+                    {/* SVG curved connector: Battery → Inverter */}
+                    <svg className="offgrid-connector-svg" viewBox="0 0 700 180" preserveAspectRatio="none">
+                      <defs>
+                        <marker id="arrowOrange" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+                          <path d="M0,0 L0,6 L9,3 z" fill="#f97316"/>
+                        </marker>
+                      </defs>
+                      <path 
+                        d="M 600,15 Q 600,90 350,90 Q 220,90 220,160" 
+                        stroke="#f97316" 
+                        strokeWidth="3" 
+                        fill="none"
+                        markerEnd="url(#arrowOrange)"
+                      />
+                      <foreignObject x="380" y="65" width="80" height="30">
+                        <div className="svg-label-bubble" style={{ color: '#f97316', borderColor: '#f97316' }}>DC</div>
+                      </foreignObject>
+                    </svg>
+
+                    {/* Bottom row: Inverter → Appliances */}
+                    <div className="offgrid-bottom-row">
+                      <div className="inverter-3d">
                         <div className="inverter-body">
                           <div className="inverter-screen">
                             <div className="screen-line"></div>
                             <div className="screen-line"></div>
+                            <div className="screen-line"></div>
                           </div>
-                          <div className="inverter-text">INV</div>
+                          <div className="inverter-text">INVERTER</div>
                           <div className="inverter-indicator active"></div>
                         </div>
                         <div className="component-label">Inverter</div>
                       </div>
-                      
-                      <FlowLine direction="right" color="green" label="AC" />
-
+                      <FlowLine color="green" label="AC" />
                       <div className="appliances-3d">
                         <div className="appliance fridge"></div>
                         <div className="appliance light-bulb">
@@ -365,7 +416,7 @@ const Home = () => {
                       </div>
                     </div>
                     <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-lg">
-                      <div className="w-10 h-10 rounded-full bg-blue-500 text-white flex items-center justify-center font-bold">🧠</div>
+                      <div className="w-10 h-10 rounded-full bg-blue-500 text-white flex items-center justify-center font-bold">⚙</div>
                       <div>
                         <div className="font-semibold text-gray-900">Smart Control</div>
                         <div className="text-sm text-gray-600">AI optimized</div>
@@ -385,13 +436,10 @@ const Home = () => {
                   <div className="system-illustration hybrid-illustration">
                     <SunIllustration />
                     
-                    <div className="system-stage stage-1">
+                    {/* Top row: Panels → Hybrid Inverter → Home */}
+                    <div className="hybrid-top-row">
                       <SolarPanels />
-                    </div>
-
-                    <FlowLine direction="right" color="blue" label="DC" />
-
-                    <div className="system-stage stage-2 stage-center">
+                      <FlowLine color="blue" label="DC" />
                       <div className="hybrid-inverter-3d">
                         <div className="hybrid-body">
                           <div className="hybrid-screen">
@@ -407,11 +455,7 @@ const Home = () => {
                         </div>
                         <div className="component-label">Hybrid Inverter</div>
                       </div>
-                    </div>
-
-                    <FlowLine direction="right" color="green" label="AC" />
-
-                    <div className="system-stage stage-3">
+                      <FlowLine color="green" label="AC" />
                       <div className="home-3d">
                         <div className="home-roof"></div>
                         <div className="home-body">
@@ -424,17 +468,75 @@ const Home = () => {
                       </div>
                     </div>
 
-                    {/* Bottom row - Battery and Grid */}
-                    <div className="bottom-row-hybrid">
+                    {/* SVG for bidirectional arrows from Hybrid Inverter to Battery & Grid */}
+                    <svg className="hybrid-connector-svg" viewBox="0 0 700 200" preserveAspectRatio="none">
+                      <defs>
+                        <marker id="arrowOrangeDown" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+                          <path d="M0,0 L0,6 L9,3 z" fill="#f97316"/>
+                        </marker>
+                        <marker id="arrowOrangeUp" markerWidth="10" markerHeight="10" refX="1" refY="3" orient="auto" markerUnits="strokeWidth">
+                          <path d="M9,0 L9,6 L0,3 z" fill="#f97316"/>
+                        </marker>
+                        <marker id="arrowGreenDown" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+                          <path d="M0,0 L0,6 L9,3 z" fill="#22c55e"/>
+                        </marker>
+                        <marker id="arrowGreenUp" markerWidth="10" markerHeight="10" refX="1" refY="3" orient="auto" markerUnits="strokeWidth">
+                          <path d="M9,0 L9,6 L0,3 z" fill="#22c55e"/>
+                        </marker>
+                      </defs>
+
+                      {/* Inverter to Battery (bidirectional) - LEFT path */}
+                      <path 
+                        d="M 340,10 Q 340,90 220,130 L 200,160" 
+                        stroke="#f97316" 
+                        strokeWidth="2.5" 
+                        fill="none"
+                        markerEnd="url(#arrowOrangeDown)"
+                      />
+                      <path 
+                        d="M 240,170 L 260,140 Q 360,100 360,30" 
+                        stroke="#f97316" 
+                        strokeWidth="2.5" 
+                        fill="none"
+                        markerEnd="url(#arrowOrangeUp)"
+                        opacity="0.6"
+                      />
+                      <foreignObject x="240" y="80" width="100" height="30">
+                        <div className="svg-label-bubble" style={{ color: '#f97316', borderColor: '#f97316' }}>Charge ↕</div>
+                      </foreignObject>
+
+                      {/* Inverter to Grid (bidirectional) - RIGHT path */}
+                      <path 
+                        d="M 360,10 Q 360,90 500,130 L 540,160" 
+                        stroke="#22c55e" 
+                        strokeWidth="2.5" 
+                        fill="none"
+                        markerEnd="url(#arrowGreenDown)"
+                      />
+                      <path 
+                        d="M 500,170 L 480,140 Q 340,100 340,30" 
+                        stroke="#22c55e" 
+                        strokeWidth="2.5" 
+                        fill="none"
+                        markerEnd="url(#arrowGreenUp)"
+                        opacity="0.6"
+                      />
+                      <foreignObject x="430" y="80" width="120" height="30">
+                        <div className="svg-label-bubble" style={{ color: '#22c55e', borderColor: '#22c55e' }}>Import/Export ↕</div>
+                      </foreignObject>
+                    </svg>
+
+                    {/* Bottom row: Battery + Grid (utility meter) */}
+                    <div className="hybrid-bottom-row">
                       <div className="battery-bank-3d compact">
-                        <div className="battery battery-1">
+                        <div className="battery">
                           <div className="battery-terminal plus">+</div>
                           <div className="battery-body">
                             <div className="battery-level"></div>
                           </div>
                           <div className="battery-terminal minus">−</div>
                         </div>
-                        <div className="battery battery-2">
+                        <div className="battery">
                           <div className="battery-terminal plus">+</div>
                           <div className="battery-body">
                             <div className="battery-level"></div>
@@ -443,16 +545,7 @@ const Home = () => {
                         </div>
                         <div className="component-label">Battery</div>
                       </div>
-
-                      <div className="power-grid-3d compact-grid">
-                        <div className="grid-tower">
-                          <div className="grid-line"></div>
-                          <div className="grid-line"></div>
-                          <div className="grid-line"></div>
-                        </div>
-                        <div className="grid-pulse"></div>
-                        <div className="component-label">Grid</div>
-                      </div>
+                      <UtilityMeter label="Power Grid" />
                     </div>
                   </div>
                 </div>
