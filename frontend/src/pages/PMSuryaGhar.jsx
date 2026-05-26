@@ -184,6 +184,67 @@ const PMSuryaGhar = () => {
         </div>
       </section>
 
+      {/* Modi Endorsement Section */}
+      <section className="py-16 bg-gradient-to-br from-orange-50 via-white to-green-50 border-y border-gray-100">
+        <div className="container mx-auto px-4">
+          <div className="max-w-6xl mx-auto">
+            <div className="grid grid-cols-1 md:grid-cols-5 gap-8 items-center">
+              {/* Modi Image */}
+              <div className="md:col-span-2 flex justify-center">
+                <div className="relative">
+                  {/* Tricolor accent border */}
+                  <div className="absolute -inset-2 bg-gradient-to-br from-orange-500 via-white to-green-600 rounded-2xl blur-sm opacity-60"></div>
+                  <div className="relative bg-white rounded-2xl p-2 shadow-2xl">
+                    <img
+                      src="https://commons.wikimedia.org/wiki/Special:Redirect/file/The_official_portrait_of_Shri_Narendra_Modi,_the_Prime_Minister_of_the_Republic_of_India.jpg"
+                      alt="Shri Narendra Modi, Prime Minister of India"
+                      className="w-full max-w-xs rounded-xl object-cover"
+                      data-testid="modi-portrait-img"
+                    />
+                    <div className="text-center mt-3 pb-2">
+                      <p className="font-bold text-gray-900 text-sm">Shri Narendra Modi</p>
+                      <p className="text-xs text-gray-600">Hon'ble Prime Minister of India</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Quote / Scheme Info */}
+              <div className="md:col-span-3">
+                <div className="flex items-center gap-2 mb-4">
+                  <div className="w-1 h-8 bg-orange-500"></div>
+                  <div className="w-1 h-8 bg-white border border-gray-200"></div>
+                  <div className="w-1 h-8 bg-green-600"></div>
+                  <span className="ml-2 text-xs font-bold uppercase tracking-wider text-gray-600">
+                    Government of India Initiative
+                  </span>
+                </div>
+                <h2 className="text-3xl md:text-4xl font-bold mb-4 text-gray-900 leading-tight">
+                  Launched by Hon'ble PM Shri Narendra Modi
+                </h2>
+                <p className="text-lg text-gray-700 mb-4 italic leading-relaxed">
+                  "Through PM Surya Ghar: Muft Bijli Yojana, we will empower one crore households with rooftop solar, providing them up to 300 units of free electricity every month while making India energy independent."
+                </p>
+                <p className="text-sm text-gray-600 mb-6">
+                  — Launched on <strong>13 February 2024</strong> &nbsp;|&nbsp; Outlay: <strong>₹75,021 Crore</strong> &nbsp;|&nbsp; Target: <strong>30 GW Rooftop Solar</strong>
+                </p>
+                <div className="flex flex-wrap gap-3">
+                  <div className="px-4 py-2 bg-white border border-gray-200 rounded-full text-sm font-medium text-gray-700 shadow-sm">
+                    🇮🇳 MNRE Certified
+                  </div>
+                  <div className="px-4 py-2 bg-white border border-gray-200 rounded-full text-sm font-medium text-gray-700 shadow-sm">
+                    💰 DBT Subsidy
+                  </div>
+                  <div className="px-4 py-2 bg-white border border-gray-200 rounded-full text-sm font-medium text-gray-700 shadow-sm">
+                    ⚡ 300 Units Free Power
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Subsidy Slabs */}
       <section className="py-20 bg-white">
         <div className="container mx-auto px-4">
