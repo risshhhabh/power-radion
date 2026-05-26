@@ -350,10 +350,10 @@ const Calculator = () => {
                         <div className="text-sm font-semibold text-gray-500 uppercase tracking-wide">Payback Period</div>
                       </div>
                       <div className="text-2xl md:text-3xl font-bold text-gray-900 mb-1" data-testid="payback-period-result">
-                        {results.paybackLow.toFixed(1)} years
+                        {((results.paybackLow + results.paybackHigh) / 2).toFixed(1)} years
                       </div>
-                      <p className="text-sm text-gray-500">Minimum time to recover your investment</p>
-                      {results.paybackLow > 10 && (
+                      <p className="text-sm text-gray-500">Average time to recover your investment</p>
+                      {((results.paybackLow + results.paybackHigh) / 2) > 10 && (
                         <p className="text-xs text-gray-600 mt-3 italic bg-blue-50 p-2 rounded">
                           Solar still saves significantly over 25 years as tariffs rise.
                         </p>

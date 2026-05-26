@@ -20,7 +20,7 @@ export const heroSlides = [
   },
   {
     id: 2,
-    title: "Get Upto ₹1,08,000 Subsidy from Government",
+    title: "Get Upto ₹78,000 Subsidy from Government",
     subtitle: "PM Surya Ghar Muft Bijli Yojana - Apply Now",
     image: "https://images.unsplash.com/photo-1558449028-b53a39d100fc?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzN8MHwxfHNlYXJjaHw0fHxjb21tZXJjaWFsJTIwc29sYXJ8ZW58MHx8fHwxNzc5MTc1MjIyfDA&ixlib=rb-4.1.0&q=85"
   },
@@ -126,7 +126,7 @@ export const benefits = [
   {
     id: 5,
     title: "Government Subsidy",
-    description: "Get up to ₹1,08,000 subsidy under PM Surya Ghar Muft Bijli Yojana."
+    description: "Get up to ₹78,000 subsidy under PM Surya Ghar Muft Bijli Yojana."
   },
   {
     id: 6,
@@ -286,7 +286,7 @@ export const faqData = [
   {
     id: 1,
     question: "How much subsidy can I get under PM Surya Ghar Yojana?",
-    answer: "Under PM Surya Ghar Muft Bijli Yojana, you can get up to ₹1,08,000 subsidy. For 1-2kW systems: ₹30,000/kW, for 2-3kW: ₹18,000/kW for additional capacity, and for above 3kW: ₹18,000/kW."
+    answer: "Under PM Surya Ghar Muft Bijli Yojana, you can get up to ₹78,000 central government subsidy. For 1kW systems: ₹30,000, for 2kW: ₹60,000, and ₹78,000 maximum for 3kW+ systems. State governments may add additional top-ups (varies by state)."
   },
   {
     id: 2,
