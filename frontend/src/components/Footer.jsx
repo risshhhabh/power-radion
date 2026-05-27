@@ -11,6 +11,7 @@ const Footer = () => {
     { name: 'Services', path: '/services' },
     { name: 'PM Surya Ghar', path: '/pm-surya-ghar' },
     { name: 'Calculator', path: '/calculator' },
+    { name: 'Refer & Earn', path: '/refer-earn' },
     { name: 'Blog', path: '/blog' },
     { name: 'Contact', path: '/contact' }
   ];
@@ -31,9 +32,11 @@ const Footer = () => {
           {/* Company Info */}
           <div>
             <div className="mb-4">
-              <h3 className="text-2xl font-bold mb-2">
-                SRC <span className="font-normal">Powertech</span>
-              </h3>
+              <img 
+                src="/brand/radion-power-logo.png" 
+                alt="Radion Power" 
+                className="h-16 w-auto object-contain mb-3 bg-white/95 rounded-lg p-2 inline-block"
+              />
               <p className="text-sm text-gray-400 uppercase tracking-wider">
                 {companyInfo.tagline}
               </p>

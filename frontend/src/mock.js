@@ -1,14 +1,14 @@
 // Mock data for SRC Powertech Solar Website
 
 export const companyInfo = {
-  name: "SRC Powertech",
-  tagline: "Powered by the Sun. Built on Trust.",
-  description: "Ghaziabad's trusted solar EPC partner — PVVNL compliant, subsidy-ready.",
-  location: "Ghaziabad, Uttar Pradesh, NCR",
+  name: "Radion Power",
+  tagline: "Built on Trust. Powered by Light.",
+  description: "India's trusted solar EPC partner — MNRE-empanelled, PM Surya Ghar ready, ALMM-listed panels.",
+  location: "Serving Pan India",
   phone: "+91 98765 43210",
   whatsapp: "+91 98765 43210",
-  email: "info@srcpowertech.in",
-  address: "123 Solar Avenue, Ghaziabad, UP 201001"
+  email: "info@radionpower.in",
+  address: "Corporate Office, Delhi NCR, India"
 };
 
 export const heroSlides = [

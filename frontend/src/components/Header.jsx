@@ -24,6 +24,7 @@ const Header = () => {
     { name: 'PM Surya Ghar', path: '/pm-surya-ghar' },
     { name: 'Calculator', path: '/calculator' },
     { name: 'Partners', path: '/partners' },
+    { name: 'Refer & Earn', path: '/refer-earn' },
     { name: 'Blog', path: '/blog' },
     { name: 'Contact', path: '/contact' }
   ];
@@ -51,7 +52,7 @@ const Header = () => {
               </a>
             </div>
             <div className="text-xs sm:text-sm">
-              <span className="font-medium">PVVNL Compliant</span> <span className="hidden sm:inline">| Subsidy Ready</span>
+              <span className="font-medium">MNRE Empanelled</span> <span className="hidden sm:inline">| PM Surya Ghar Ready</span>
             </div>
           </div>
         </div>
@@ -66,13 +67,13 @@ const Header = () => {
         <div className="container mx-auto px-4">
           <div className="flex justify-between items-center">
             {/* Logo */}
-            <Link to="/" className="flex flex-col">
-              <span className="text-2xl font-bold text-secondary">
-                SRC <span className="font-normal">Powertech</span>
-              </span>
-              <span className="text-xs text-muted-foreground uppercase tracking-wider">
-                {companyInfo.tagline}
-              </span>
+            <Link to="/" className="flex items-center gap-3">
+              <img 
+                src="/brand/radion-power-logo.png" 
+                alt="Radion Power" 
+                className="h-12 md:h-14 w-auto object-contain"
+                data-testid="header-logo-img"
+              />
             </Link>
 
             {/* Desktop Navigation */}
@@ -103,8 +104,8 @@ const Header = () => {
                 <MessageCircle size={16} />
                 <span className="hidden lg:inline">WhatsApp</span>
               </Button>
-              <Link to="/contact">
-                <Button size="sm">Get Quote</Button>
+              <Link to="/refer-earn">
+                <Button size="sm" data-testid="header-refer-earn-btn">Refer & Earn</Button>
               </Link>
             </div>
 
@@ -142,8 +143,8 @@ const Header = () => {
                   <MessageCircle size={16} />
                   WhatsApp Us
                 </Button>
-                <Link to="/contact" onClick={() => setIsMobileMenuOpen(false)}>
-                  <Button className="w-full">Get Quote</Button>
+                <Link to="/refer-earn" onClick={() => setIsMobileMenuOpen(false)}>
+                  <Button className="w-full">Refer & Earn</Button>
                 </Link>
               </div>
             </nav>

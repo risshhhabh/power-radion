@@ -10,6 +10,7 @@ import Services from "./pages/Services";
 import PMSuryaGhar from "./pages/PMSuryaGhar";
 import Calculator from "./pages/Calculator";
 import Partners from "./pages/Partners";
+import ReferEarn from "./pages/ReferEarn";
 import Blog from "./pages/Blog";
 import Contact from "./pages/Contact";
 
@@ -26,6 +27,7 @@ function App() {
             <Route path="/pm-surya-ghar" element={<PMSuryaGhar />} />
             <Route path="/calculator" element={<Calculator />} />
             <Route path="/partners" element={<Partners />} />
+            <Route path="/refer-earn" element={<ReferEarn />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:id" element={<Blog />} />
             <Route path="/contact" element={<Contact />} />

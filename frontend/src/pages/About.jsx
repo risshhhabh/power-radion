@@ -43,10 +43,10 @@ const About = () => {
           <div className="max-w-4xl mx-auto text-center">
             <Badge className="mb-4">About Us</Badge>
             <h1 className="text-4xl md:text-6xl font-bold mb-6">
-              Powering Ghaziabad with Clean, Renewable Energy
+              Powering India with Clean, Renewable Energy
             </h1>
             <p className="text-xl text-muted-foreground">
-              SRC Powertech is Ghaziabad's trusted solar EPC partner, committed to making solar energy accessible, affordable, and hassle-free for every home and business.
+              Radion Power is India's trusted solar EPC partner, committed to making solar energy accessible, affordable, and hassle-free for every home and business across the country.
             </p>
           </div>
         </div>
@@ -69,16 +69,16 @@ const About = () => {
               </h2>
               <div className="space-y-4 text-muted-foreground">
                 <p>
-                  Founded with a vision to transform Ghaziabad into a solar-powered city, SRC Powertech has been at the forefront of the renewable energy revolution for over three decades.
+                  Founded with a vision to transform India into a solar-powered nation, Radion Power has been at the forefront of the renewable energy revolution for over three decades.
                 </p>
                 <p>
-                  What started as a small team of passionate engineers has grown into one of the most trusted solar EPC companies in the NCR region. We've completed over 5,000 installations across residential, commercial, and industrial sectors.
+                  What started as a small team of passionate engineers has grown into one of India's most trusted solar EPC companies. We've completed thousands of installations across residential, commercial, and industrial sectors — from metros to small towns.
                 </p>
                 <p>
                   As an authorized partner of leading brands like Waaree, Adani Solar, Tata Power Solar, and Vikram Solar, we bring you world-class products backed by our expert installation and support services.
                 </p>
                 <p>
-                  We are proud to be PVVNL compliant and fully equipped to help you access government subsidies under the PM Surya Ghar Muft Bijli Yojana, making solar energy more affordable than ever.
+                  We are MNRE-empanelled and fully equipped to help you access central government subsidies under the PM Surya Ghar Muft Bijli Yojana, making solar energy more affordable than ever — across every state and DISCOM in India.
                 </p>
               </div>
             </div>
@@ -95,7 +95,7 @@ const About = () => {
                 <Target className="text-primary mb-4" size={48} />
                 <h3 className="text-2xl font-bold mb-4">Our Mission</h3>
                 <p className="text-muted-foreground">
-                  To make clean, renewable solar energy accessible and affordable to every home and business in Ghaziabad and beyond. We strive to deliver exceptional quality, service, and value in every project we undertake.
+                  To make clean, renewable solar energy accessible and affordable to every home and business across India. We strive to deliver exceptional quality, service, and value in every project we undertake — from metro cities to remote villages.
                 </p>
               </CardContent>
             </Card>
@@ -104,7 +104,7 @@ const About = () => {
                 <Zap className="text-primary mb-4" size={48} />
                 <h3 className="text-2xl font-bold mb-4">Our Vision</h3>
                 <p className="text-muted-foreground">
-                  To be the leading solar energy solutions provider in North India, recognized for our commitment to quality, innovation, and customer satisfaction. We envision a future where every rooftop generates clean, sustainable power.
+                  To be India's leading solar energy solutions provider, recognized for our commitment to quality, innovation, and customer satisfaction. We envision a future where every rooftop in India generates clean, sustainable power.
                 </p>
               </CardContent>
             </Card>
