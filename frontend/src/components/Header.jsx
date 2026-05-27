@@ -24,7 +24,6 @@ const Header = () => {
     { name: 'PM Surya Ghar', path: '/pm-surya-ghar' },
     { name: 'Calculator', path: '/calculator' },
     { name: 'Partners', path: '/partners' },
-    { name: 'Refer & Earn', path: '/refer-earn' },
     { name: 'Blog', path: '/blog' },
     { name: 'Contact', path: '/contact' }
   ];
