@@ -61,7 +61,7 @@ const Header = () => {
       {/* Main Header */}
       <header
         className={`sticky top-0 z-50 transition-all duration-300 ${
-          isScrolled ? 'bg-white/95 backdrop-blur-md shadow-md py-3' : 'bg-white py-4'
+          isScrolled ? 'bg-white/95 backdrop-blur-md shadow-md py-2' : 'bg-white py-2'
         }`}
       >
         <div className="container mx-auto px-4">
@@ -70,8 +70,8 @@ const Header = () => {
             <Link to="/" className="flex items-center gap-3">
               <img 
                 src="/brand/radion-power-logo.png" 
-                alt="Radion Power" 
-                className="h-12 md:h-14 w-auto object-contain"
+                alt="Radion Power - Built on Trust. Powered by Light." 
+                className="h-20 md:h-24 lg:h-28 w-auto object-contain"
                 data-testid="header-logo-img"
               />
             </Link>
