@@ -260,7 +260,7 @@
 }
 
 .lead-promise span {
-  color: #f59e0b;
+  color: #0ea5e9;
   font-size: 14px;
 }
 
@@ -272,8 +272,8 @@
 .lead-form input:focus-visible,
 .lead-form button[role="combobox"]:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
-  border-color: #f59e0b;
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.22);
+  border-color: #0ea5e9;
 }
 
 /* ============ WHY RADION sticky list ============ */

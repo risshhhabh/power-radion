@@ -34,15 +34,15 @@ Build a minimalistic, futuristic, clean website for a solar panel company in Ind
 
 ## Implemented (this iteration · Feb 2026)
 - **System Carousel** on Home — On-Grid/Off-Grid/Hybrid in a slider with left/right arrows + labelled dot indicators. Reuses the existing custom 3D illustrations.
-- **8 Solar Benefits — editorial dark section** with giant outlined numbers (01–08) that fill with accent colour on hover, alternating zigzag layout, gradient typography, accent colour bar + italic metric on each row. Strictly non-boxy.
-- **Lead Form** on Home (`#lead-form`) with fields:
+- **Lead Form** on Home (`#lead-form`, positioned right after the carousel) with brand-aligned slate/blue/emerald palette and:
   - Name (required), Phone (required, validates 10-digit Indian mobile), Email (optional)
-  - State dropdown (all 28 states + 8 UTs, required)
-  - City dropdown (48 Indian metros + Other, required)
+  - **State dropdown** (all 36 Indian states + UTs, required)
+  - **City dropdown — chained to State** (only the selected state's cities show; placeholder reads "Select state first" until a state is picked; city resets on state change)
   - Property Type dropdown (7 options, required)
-  - Glass-morphism card on a warm gradient backdrop; toast feedback
-  - Currently UI-only with optimistic toast (no backend yet — backend hookup is next task)
-- **Why Radion Power — sticky editorial section** with 8 points. Sticky heading on the left, thin separator list on the right, hover-grow yellow accent bar. Different visual language from the Benefits section so they read as distinct chapters.
+  - Glass-morphism card on a brand-gradient backdrop; toast feedback
+  - Currently UI-only with optimistic toast (no backend yet)
+- **8 Solar Benefits — editorial navy section** with giant outlined numbers (01–08) that fill with accent colour on hover, alternating zigzag layout, italic metrics. Background switched from black to brand navy `#0b1a30`; kicker line ("Eight reasons") removed per feedback; "smartest" highlight word now in brand cyan.
+- **Why Radion Power — sticky editorial section** with 8 points. Sticky heading on the left, thin separator list on the right.
 
 ## Pending (next iteration)
 - **P0** Backend `POST /api/leads` — persist Home + Contact lead submissions to MongoDB

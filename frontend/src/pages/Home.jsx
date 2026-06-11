@@ -15,26 +15,47 @@ import { toast } from 'sonner';
 import './SolarSystemIllustrations.css';
 import './HomeEditorial.css';
 
-const INDIAN_STATES = [
-  'Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chhattisgarh',
-  'Delhi', 'Goa', 'Gujarat', 'Haryana', 'Himachal Pradesh', 'Jharkhand',
-  'Karnataka', 'Kerala', 'Madhya Pradesh', 'Maharashtra', 'Manipur',
-  'Meghalaya', 'Mizoram', 'Nagaland', 'Odisha', 'Punjab', 'Rajasthan',
-  'Sikkim', 'Tamil Nadu', 'Telangana', 'Tripura', 'Uttar Pradesh',
-  'Uttarakhand', 'West Bengal', 'Chandigarh', 'Jammu & Kashmir', 'Ladakh',
-  'Puducherry'
-];
+// State → cities mapping. Cities are filtered by selected state.
+const STATE_CITIES = {
+  'Andhra Pradesh': ['Visakhapatnam', 'Vijayawada', 'Guntur', 'Nellore', 'Kurnool', 'Tirupati', 'Rajahmundry', 'Kakinada', 'Anantapur', 'Other'],
+  'Arunachal Pradesh': ['Itanagar', 'Naharlagun', 'Pasighat', 'Tawang', 'Other'],
+  'Assam': ['Guwahati', 'Dibrugarh', 'Silchar', 'Jorhat', 'Tezpur', 'Nagaon', 'Tinsukia', 'Other'],
+  'Bihar': ['Patna', 'Gaya', 'Bhagalpur', 'Muzaffarpur', 'Darbhanga', 'Purnia', 'Bihar Sharif', 'Ara', 'Other'],
+  'Chhattisgarh': ['Raipur', 'Bhilai', 'Bilaspur', 'Korba', 'Durg', 'Rajnandgaon', 'Other'],
+  'Delhi': ['New Delhi', 'Delhi (NCT)', 'Dwarka', 'Rohini', 'Saket', 'Karol Bagh', 'Other'],
+  'Goa': ['Panaji', 'Margao', 'Vasco da Gama', 'Mapusa', 'Ponda', 'Other'],
+  'Gujarat': ['Ahmedabad', 'Surat', 'Vadodara', 'Rajkot', 'Bhavnagar', 'Jamnagar', 'Gandhinagar', 'Junagadh', 'Anand', 'Other'],
+  'Haryana': ['Gurugram', 'Faridabad', 'Panipat', 'Ambala', 'Karnal', 'Rohtak', 'Hisar', 'Sonipat', 'Panchkula', 'Other'],
+  'Himachal Pradesh': ['Shimla', 'Dharamshala', 'Solan', 'Mandi', 'Kullu', 'Manali', 'Other'],
+  'Jharkhand': ['Ranchi', 'Jamshedpur', 'Dhanbad', 'Bokaro', 'Hazaribagh', 'Deoghar', 'Other'],
+  'Karnataka': ['Bengaluru', 'Mysuru', 'Hubballi', 'Mangaluru', 'Belagavi', 'Tumakuru', 'Davangere', 'Ballari', 'Other'],
+  'Kerala': ['Thiruvananthapuram', 'Kochi', 'Kozhikode', 'Thrissur', 'Kollam', 'Kannur', 'Alappuzha', 'Palakkad', 'Other'],
+  'Madhya Pradesh': ['Bhopal', 'Indore', 'Jabalpur', 'Gwalior', 'Ujjain', 'Sagar', 'Dewas', 'Satna', 'Rewa', 'Other'],
+  'Maharashtra': ['Mumbai', 'Pune', 'Nagpur', 'Nashik', 'Aurangabad', 'Thane', 'Solapur', 'Kolhapur', 'Navi Mumbai', 'Amravati', 'Other'],
+  'Manipur': ['Imphal', 'Thoubal', 'Bishnupur', 'Other'],
+  'Meghalaya': ['Shillong', 'Tura', 'Jowai', 'Other'],
+  'Mizoram': ['Aizawl', 'Lunglei', 'Champhai', 'Other'],
+  'Nagaland': ['Kohima', 'Dimapur', 'Mokokchung', 'Other'],
+  'Odisha': ['Bhubaneswar', 'Cuttack', 'Rourkela', 'Berhampur', 'Sambalpur', 'Puri', 'Balasore', 'Other'],
+  'Punjab': ['Ludhiana', 'Amritsar', 'Jalandhar', 'Patiala', 'Bathinda', 'Mohali', 'Pathankot', 'Other'],
+  'Rajasthan': ['Jaipur', 'Jodhpur', 'Udaipur', 'Kota', 'Ajmer', 'Bikaner', 'Alwar', 'Bharatpur', 'Sikar', 'Other'],
+  'Sikkim': ['Gangtok', 'Namchi', 'Geyzing', 'Other'],
+  'Tamil Nadu': ['Chennai', 'Coimbatore', 'Madurai', 'Tiruchirappalli', 'Salem', 'Tirunelveli', 'Tiruppur', 'Erode', 'Vellore', 'Other'],
+  'Telangana': ['Hyderabad', 'Warangal', 'Nizamabad', 'Karimnagar', 'Khammam', 'Other'],
+  'Tripura': ['Agartala', 'Udaipur (Tripura)', 'Dharmanagar', 'Other'],
+  'Uttar Pradesh': ['Lucknow', 'Kanpur', 'Ghaziabad', 'Agra', 'Varanasi', 'Meerut', 'Allahabad (Prayagraj)', 'Bareilly', 'Aligarh', 'Moradabad', 'Noida', 'Gorakhpur', 'Other'],
+  'Uttarakhand': ['Dehradun', 'Haridwar', 'Rishikesh', 'Roorkee', 'Nainital', 'Haldwani', 'Other'],
+  'West Bengal': ['Kolkata', 'Howrah', 'Durgapur', 'Asansol', 'Siliguri', 'Bardhaman', 'Malda', 'Other'],
+  'Chandigarh': ['Chandigarh', 'Other'],
+  'Jammu & Kashmir': ['Srinagar', 'Jammu', 'Anantnag', 'Baramulla', 'Other'],
+  'Ladakh': ['Leh', 'Kargil', 'Other'],
+  'Puducherry': ['Puducherry', 'Karaikal', 'Yanam', 'Other'],
+  'Andaman & Nicobar': ['Port Blair', 'Other'],
+  'Dadra & Nagar Haveli and Daman & Diu': ['Silvassa', 'Daman', 'Diu', 'Other'],
+  'Lakshadweep': ['Kavaratti', 'Other'],
+};
 
-const TOP_CITIES = [
-  'Mumbai', 'Delhi', 'Bengaluru', 'Hyderabad', 'Ahmedabad', 'Chennai',
-  'Kolkata', 'Pune', 'Jaipur', 'Surat', 'Lucknow', 'Kanpur', 'Nagpur',
-  'Indore', 'Bhopal', 'Patna', 'Vadodara', 'Ghaziabad', 'Ludhiana', 'Agra',
-  'Nashik', 'Faridabad', 'Meerut', 'Rajkot', 'Varanasi', 'Srinagar',
-  'Aurangabad', 'Dhanbad', 'Amritsar', 'Allahabad', 'Ranchi', 'Howrah',
-  'Coimbatore', 'Jabalpur', 'Gwalior', 'Vijayawada', 'Jodhpur', 'Madurai',
-  'Raipur', 'Kota', 'Guwahati', 'Chandigarh', 'Thiruvananthapuram',
-  'Solapur', 'Hubballi', 'Mysuru', 'Tiruchirappalli', 'Bareilly', 'Other'
-];
+const INDIAN_STATES = Object.keys(STATE_CITIES).sort();
 
 const PROPERTY_TYPES = [
   'Residential (House / Villa)',
@@ -491,52 +512,10 @@ const Home = () => {
         </div>
       </section>
 
-      {/* ============ 8 BENEFITS - EDITORIAL ============ */}
-      <section className="benefits-editorial py-24 md:py-32 bg-[#0a0a0b] text-white relative overflow-hidden">
-        <div className="benefits-grain"></div>
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-20 fade-in-up">
-            <div>
-              <span className="text-xs uppercase tracking-[0.4em] text-amber-400 mb-4 block">(Eight reasons)</span>
-              <h2 className="text-5xl md:text-7xl font-light leading-[0.95] max-w-3xl">
-                Why a Radion rooftop<br />
-                is the <span className="italic font-serif text-amber-400">smartest</span> rupee<br />
-                you'll spend this decade.
-              </h2>
-            </div>
-            <div className="text-gray-400 text-sm max-w-xs md:text-right">
-              Scroll through. No grids, no clichés — just eight uncompromising arguments for solar.
-            </div>
-          </div>
-
-          <div className="benefits-list">
-            {benefits.map((b, idx) => (
-              <article
-                key={b.n}
-                className={`benefit-row fade-in-up ${idx % 2 === 0 ? 'benefit-row-left' : 'benefit-row-right'}`}
-                data-testid={`benefit-${b.n}`}
-                style={{ '--accent': b.accent }}
-              >
-                <span className="benefit-number" aria-hidden="true">{b.n}</span>
-                <div className="benefit-content">
-                  <span className="benefit-kicker">— {b.kicker}</span>
-                  <h3 className="benefit-title">{b.title}</h3>
-                  <p className="benefit-detail">{b.detail}</p>
-                </div>
-                <div className="benefit-metric">
-                  <span className="metric-bar" style={{ background: b.accent }}></span>
-                  <span className="metric-value">{b.metric}</span>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* ============ LEAD FORM ============ */}
-      <section id="lead-form" className="py-24 md:py-32 bg-gradient-to-br from-amber-50 via-white to-blue-50 relative overflow-hidden">
-        <div className="absolute -top-20 -right-20 w-96 h-96 rounded-full bg-amber-300/30 blur-3xl"></div>
-        <div className="absolute -bottom-20 -left-20 w-96 h-96 rounded-full bg-blue-300/30 blur-3xl"></div>
+      <section id="lead-form" className="py-24 md:py-32 bg-gradient-to-br from-slate-50 via-white to-blue-50 relative overflow-hidden">
+        <div className="absolute -top-20 -right-20 w-96 h-96 rounded-full bg-blue-300/25 blur-3xl"></div>
+        <div className="absolute -bottom-20 -left-20 w-96 h-96 rounded-full bg-emerald-300/25 blur-3xl"></div>
 
         <div className="container mx-auto px-4 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start">
@@ -611,7 +590,7 @@ const Home = () => {
                     <Label className="text-xs uppercase tracking-widest text-gray-500 flex items-center gap-2">
                       <MapPin size={12} /> State <span className="text-red-500">*</span>
                     </Label>
-                    <Select value={form.state} onValueChange={(v) => setForm({ ...form, state: v })}>
+                    <Select value={form.state} onValueChange={(v) => setForm({ ...form, state: v, city: '' })}>
                       <SelectTrigger data-testid="lead-form-state" className="h-12 rounded-xl border-gray-200">
                         <SelectValue placeholder="Select your state" />
                       </SelectTrigger>
@@ -627,12 +606,19 @@ const Home = () => {
                     <Label className="text-xs uppercase tracking-widest text-gray-500 flex items-center gap-2">
                       <MapPin size={12} /> City <span className="text-red-500">*</span>
                     </Label>
-                    <Select value={form.city} onValueChange={(v) => setForm({ ...form, city: v })}>
-                      <SelectTrigger data-testid="lead-form-city" className="h-12 rounded-xl border-gray-200">
-                        <SelectValue placeholder="Select your city" />
+                    <Select
+                      value={form.city}
+                      onValueChange={(v) => setForm({ ...form, city: v })}
+                      disabled={!form.state}
+                    >
+                      <SelectTrigger
+                        data-testid="lead-form-city"
+                        className="h-12 rounded-xl border-gray-200 disabled:opacity-60 disabled:cursor-not-allowed"
+                      >
+                        <SelectValue placeholder={form.state ? 'Select your city' : 'Select state first'} />
                       </SelectTrigger>
                       <SelectContent className="max-h-60">
-                        {TOP_CITIES.map((c) => (
+                        {(STATE_CITIES[form.state] || []).map((c) => (
                           <SelectItem key={c} value={c}>{c}</SelectItem>
                         ))}
                       </SelectContent>
@@ -676,6 +662,47 @@ const Home = () => {
                 </p>
               </form>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============ 8 BENEFITS - EDITORIAL ============ */}
+      <section className="benefits-editorial py-24 md:py-32 bg-[#0b1a30] text-white relative overflow-hidden">
+        <div className="benefits-grain"></div>
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-20 fade-in-up">
+            <div>
+              <h2 className="text-5xl md:text-7xl font-light leading-[0.95] max-w-3xl">
+                Why a Radion rooftop<br />
+                is the <span className="italic font-serif text-cyan-300">smartest</span> rupee<br />
+                you'll spend this decade.
+              </h2>
+            </div>
+            <div className="text-slate-400 text-sm max-w-xs md:text-right">
+              Scroll through. No grids, no clichés — just eight uncompromising arguments for solar.
+            </div>
+          </div>
+
+          <div className="benefits-list">
+            {benefits.map((b, idx) => (
+              <article
+                key={b.n}
+                className={`benefit-row fade-in-up ${idx % 2 === 0 ? 'benefit-row-left' : 'benefit-row-right'}`}
+                data-testid={`benefit-${b.n}`}
+                style={{ '--accent': b.accent }}
+              >
+                <span className="benefit-number" aria-hidden="true">{b.n}</span>
+                <div className="benefit-content">
+                  <span className="benefit-kicker">— {b.kicker}</span>
+                  <h3 className="benefit-title">{b.title}</h3>
+                  <p className="benefit-detail">{b.detail}</p>
+                </div>
+                <div className="benefit-metric">
+                  <span className="metric-bar" style={{ background: b.accent }}></span>
+                  <span className="metric-value">{b.metric}</span>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
