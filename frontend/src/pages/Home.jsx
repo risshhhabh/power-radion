@@ -1,10 +1,63 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronRight, ArrowRight } from 'lucide-react';
+import { ChevronRight, ArrowRight, ChevronLeft, ChevronRight as ChevRight, Phone, User, Mail, MapPin, Home as HomeIcon, Send } from 'lucide-react';
 import { Button } from '../components/ui/button';
+import { Input } from '../components/ui/input';
+import { Label } from '../components/ui/label';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '../components/ui/select';
+import { toast } from 'sonner';
 import './SolarSystemIllustrations.css';
+import './HomeEditorial.css';
+
+const INDIAN_STATES = [
+  'Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chhattisgarh',
+  'Delhi', 'Goa', 'Gujarat', 'Haryana', 'Himachal Pradesh', 'Jharkhand',
+  'Karnataka', 'Kerala', 'Madhya Pradesh', 'Maharashtra', 'Manipur',
+  'Meghalaya', 'Mizoram', 'Nagaland', 'Odisha', 'Punjab', 'Rajasthan',
+  'Sikkim', 'Tamil Nadu', 'Telangana', 'Tripura', 'Uttar Pradesh',
+  'Uttarakhand', 'West Bengal', 'Chandigarh', 'Jammu & Kashmir', 'Ladakh',
+  'Puducherry'
+];
+
+const TOP_CITIES = [
+  'Mumbai', 'Delhi', 'Bengaluru', 'Hyderabad', 'Ahmedabad', 'Chennai',
+  'Kolkata', 'Pune', 'Jaipur', 'Surat', 'Lucknow', 'Kanpur', 'Nagpur',
+  'Indore', 'Bhopal', 'Patna', 'Vadodara', 'Ghaziabad', 'Ludhiana', 'Agra',
+  'Nashik', 'Faridabad', 'Meerut', 'Rajkot', 'Varanasi', 'Srinagar',
+  'Aurangabad', 'Dhanbad', 'Amritsar', 'Allahabad', 'Ranchi', 'Howrah',
+  'Coimbatore', 'Jabalpur', 'Gwalior', 'Vijayawada', 'Jodhpur', 'Madurai',
+  'Raipur', 'Kota', 'Guwahati', 'Chandigarh', 'Thiruvananthapuram',
+  'Solapur', 'Hubballi', 'Mysuru', 'Tiruchirappalli', 'Bareilly', 'Other'
+];
+
+const PROPERTY_TYPES = [
+  'Residential (House / Villa)',
+  'Apartment / Society',
+  'Commercial Shop / Office',
+  'Industrial / Factory',
+  'Agricultural / Farm',
+  'Educational Institution',
+  'Other'
+];
 
 const Home = () => {
+  const [activeSystem, setActiveSystem] = useState(0);
+  const [form, setForm] = useState({
+    name: '',
+    phone: '',
+    email: '',
+    city: '',
+    state: '',
+    propertyType: '',
+  });
+  const [submitting, setSubmitting] = useState(false);
+
   useEffect(() => {
     const handleScroll = () => {
       const elements = document.querySelectorAll('.fade-in-up');
@@ -20,6 +73,7 @@ const Home = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // ============ 3D ILLUSTRATION SUB-COMPONENTS ============
   const SunIllustration = () => (
     <div className="sun-illustration">
       <div className="sun-core"></div>
@@ -39,19 +93,12 @@ const Home = () => {
     </div>
   );
 
-  // Horizontal flow with arrow
   const HFlow = ({ color = 'blue', label, direction = 'right' }) => {
-    const colorMap = {
-      blue: '#3b82f6',
-      green: '#22c55e',
-      orange: '#f97316'
-    };
+    const colorMap = { blue: '#3b82f6', green: '#22c55e', orange: '#f97316' };
     return (
       <div className={`h-flow h-flow-${direction}`}>
         {label && (
-          <div className="h-flow-label" style={{ color: colorMap[color], borderColor: colorMap[color] }}>
-            {label}
-          </div>
+          <div className="h-flow-label" style={{ color: colorMap[color], borderColor: colorMap[color] }}>{label}</div>
         )}
         <div className="h-flow-track">
           <div className="h-flow-particle" style={{ background: colorMap[color], boxShadow: `0 0 10px ${colorMap[color]}` }}></div>
@@ -62,19 +109,12 @@ const Home = () => {
     );
   };
 
-  // Vertical flow with arrow (down or bidirectional)
   const VFlow = ({ color = 'blue', label, bidirectional = false, direction = 'down' }) => {
-    const colorMap = {
-      blue: '#3b82f6',
-      green: '#22c55e',
-      orange: '#f97316'
-    };
+    const colorMap = { blue: '#3b82f6', green: '#22c55e', orange: '#f97316' };
     return (
       <div className={`v-flow ${bidirectional ? 'v-flow-bi' : ''} v-flow-${direction}`}>
         {label && (
-          <div className="v-flow-label" style={{ color: colorMap[color], borderColor: colorMap[color] }}>
-            {label}
-          </div>
+          <div className="v-flow-label" style={{ color: colorMap[color], borderColor: colorMap[color] }}>{label}</div>
         )}
         <div className="v-flow-track">
           <div className="v-flow-particle" style={{ background: colorMap[color], boxShadow: `0 0 10px ${colorMap[color]}` }}></div>
@@ -144,9 +184,7 @@ const Home = () => {
       {[...Array(count)].map((_, i) => (
         <div key={i} className="battery">
           <div className="battery-terminal plus">+</div>
-          <div className="battery-body">
-            <div className="battery-level"></div>
-          </div>
+          <div className="battery-body"><div className="battery-level"></div></div>
           <div className="battery-terminal minus">−</div>
         </div>
       ))}
@@ -154,16 +192,185 @@ const Home = () => {
     </div>
   );
 
+  // ============ SYSTEM SLIDES ============
+  const systems = [
+    {
+      key: 'ongrid',
+      number: '01',
+      title: 'On-Grid',
+      subtitle: 'Grid-tied with net metering',
+      description: 'Connected directly to the power grid. Excess energy is fed back through net metering — you generate, you save, you earn.',
+      accent: '#3b82f6',
+      perks: [
+        { label: 'Lowest Upfront Cost', sub: 'No battery required', mark: '₹' },
+        { label: 'Net Metering Credits', sub: 'Sell back to grid', mark: '↻' },
+        { label: 'Up to 90% Bill Cut', sub: 'Massive reduction', mark: '90%' },
+      ],
+      diagram: (
+        <div className="system-diagram ongrid-grid">
+          <SunIllustration />
+          <div className="diagram-cell" style={{ gridArea: 'panels' }}><SolarPanels /></div>
+          <div className="diagram-cell" style={{ gridArea: 'flow1' }}><HFlow color="blue" label="DC" /></div>
+          <div className="diagram-cell" style={{ gridArea: 'inverter' }}><Inverter /></div>
+          <div className="diagram-cell" style={{ gridArea: 'flow2' }}><HFlow color="green" label="AC" /></div>
+          <div className="diagram-cell" style={{ gridArea: 'home' }}><Home3D /></div>
+          <div className="diagram-cell" style={{ gridArea: 'vflow' }}><VFlow color="green" label="Net Metering ↕" bidirectional={true} /></div>
+          <div className="diagram-cell" style={{ gridArea: 'grid' }}><UtilityMeter label="Power Grid" /></div>
+        </div>
+      ),
+    },
+    {
+      key: 'offgrid',
+      number: '02',
+      title: 'Off-Grid',
+      subtitle: 'Complete energy independence',
+      description: 'Total freedom from the grid. Battery storage powers your home 24/7 — perfect for remote sites, farms and zero-outage zones.',
+      accent: '#f97316',
+      perks: [
+        { label: '100% Independent', sub: 'No grid required', mark: '⚡' },
+        { label: '24/7 Battery Backup', sub: 'Always powered', mark: '24' },
+        { label: 'Remote-Site Ready', sub: 'Anywhere in India', mark: '📍' },
+      ],
+      diagram: (
+        <div className="system-diagram offgrid-grid">
+          <SunIllustration />
+          <div className="diagram-cell" style={{ gridArea: 'panels' }}><SolarPanels /></div>
+          <div className="diagram-cell" style={{ gridArea: 'flow1' }}><HFlow color="blue" label="DC" /></div>
+          <div className="diagram-cell" style={{ gridArea: 'mppt' }}>
+            <div className="charge-controller-3d">
+              <div className="controller-body">
+                <div className="controller-display">
+                  <div className="display-digit">8</div>
+                  <div className="display-digit">8</div>
+                  <div className="display-digit">%</div>
+                </div>
+                <div className="controller-text">MPPT</div>
+              </div>
+              <div className="component-label">MPPT Controller</div>
+            </div>
+          </div>
+          <div className="diagram-cell" style={{ gridArea: 'flow2' }}><HFlow color="orange" label="DC" /></div>
+          <div className="diagram-cell" style={{ gridArea: 'battery' }}><Battery count={3} label="Battery Bank" /></div>
+          <div className="diagram-cell" style={{ gridArea: 'vflow' }}><VFlow color="orange" label="DC" /></div>
+          <div className="diagram-cell" style={{ gridArea: 'inv2' }}><Inverter /></div>
+          <div className="diagram-cell" style={{ gridArea: 'flow3' }}><HFlow color="green" label="AC" direction="left" /></div>
+          <div className="diagram-cell" style={{ gridArea: 'appliances' }}>
+            <div className="appliances-3d">
+              <div className="appliance fridge"></div>
+              <div className="appliance light-bulb">
+                <div className="bulb"></div>
+                <div className="bulb-glow"></div>
+              </div>
+              <div className="appliance ac-unit"></div>
+              <div className="component-label">Appliances</div>
+            </div>
+          </div>
+        </div>
+      ),
+    },
+    {
+      key: 'hybrid',
+      number: '03',
+      title: 'Hybrid',
+      subtitle: 'Best of both worlds',
+      description: 'A smart inverter blends solar, battery and grid intelligently. Maximum reliability, zero downtime — even during blackouts.',
+      accent: '#7c3aed',
+      perks: [
+        { label: 'Grid + Battery', sub: 'Dual safety net', mark: '★' },
+        { label: 'AI-Optimised Flow', sub: 'Smart switching', mark: '⚙' },
+        { label: 'Blackout Proof', sub: 'Never lose power', mark: '✓' },
+      ],
+      diagram: (
+        <div className="system-diagram hybrid-grid">
+          <SunIllustration />
+          <div className="diagram-cell" style={{ gridArea: 'panels' }}><SolarPanels /></div>
+          <div className="diagram-cell" style={{ gridArea: 'flow1' }}><HFlow color="blue" label="DC" /></div>
+          <div className="diagram-cell" style={{ gridArea: 'inverter' }}>
+            <div className="hybrid-inverter-3d">
+              <div className="hybrid-body">
+                <div className="hybrid-screen">
+                  <div className="hybrid-icon">⚡</div>
+                  <div className="hybrid-status">SMART</div>
+                </div>
+                <div className="hybrid-text">HYBRID</div>
+                <div className="hybrid-ports">
+                  <div className="port-indicator active"></div>
+                  <div className="port-indicator active"></div>
+                  <div className="port-indicator active"></div>
+                </div>
+              </div>
+              <div className="component-label">Hybrid Inverter</div>
+            </div>
+          </div>
+          <div className="diagram-cell" style={{ gridArea: 'flow2' }}><HFlow color="green" label="AC" /></div>
+          <div className="diagram-cell" style={{ gridArea: 'home' }}><Home3D /></div>
+          <div className="diagram-cell" style={{ gridArea: 'vflow_battery' }}><VFlow color="orange" label="Charge ↕" bidirectional={true} /></div>
+          <div className="diagram-cell" style={{ gridArea: 'vflow_grid' }}><VFlow color="green" label="Import/Export ↕" bidirectional={true} /></div>
+          <div className="diagram-cell" style={{ gridArea: 'battery' }}><Battery count={2} label="Battery" /></div>
+          <div className="diagram-cell" style={{ gridArea: 'grid' }}><UtilityMeter label="Power Grid" /></div>
+        </div>
+      ),
+    },
+  ];
+
+  const goPrev = () => setActiveSystem((p) => (p === 0 ? systems.length - 1 : p - 1));
+  const goNext = () => setActiveSystem((p) => (p === systems.length - 1 ? 0 : p + 1));
+
+  // ============ 8 SOLAR BENEFITS - EDITORIAL ============
+  const benefits = [
+    { n: '01', kicker: 'Pure savings', title: 'Up to 90% off your power bill', detail: 'A 3 kW rooftop system can erase ₹3,000–₹4,500 from your monthly bill — from day one.', metric: '₹54k/yr', accent: '#22c55e' },
+    { n: '02', kicker: 'Long horizon', title: '25+ years of free energy', detail: 'Panels carry a 25-year linear performance warranty. Payback in 3–4 years, profit for two decades after that.', metric: '25 yrs', accent: '#3b82f6' },
+    { n: '03', kicker: 'PM Surya Ghar', title: '₹78,000 government subsidy', detail: 'Central subsidy direct-to-bank under the Pradhan Mantri Surya Ghar Muft Bijli Yojana — we handle the paperwork.', metric: '₹78,000', accent: '#f97316' },
+    { n: '04', kicker: 'Real estate', title: 'Property value jumps 4–6%', detail: 'Solar-equipped homes sell faster and command a verifiable premium across Tier 1 and Tier 2 Indian cities.', metric: '+6%', accent: '#a855f7' },
+    { n: '05', kicker: 'Planet', title: 'Offset 4 tonnes of CO₂ a year', detail: 'A standard residential install neutralises the emissions of two cars. Real climate action, on your roof.', metric: '4 t CO₂', accent: '#10b981' },
+    { n: '06', kicker: 'Net metering', title: 'Get paid for surplus power', detail: 'Excess units flow back to the DISCOM grid and credit your account. Generate by day, draw by night — for free.', metric: '↕ grid', accent: '#06b6d4' },
+    { n: '07', kicker: 'Resilience', title: 'Blackout-proof your home', detail: 'Hybrid systems keep your lights, fans, fridge and Wi-Fi running through grid failures. Energy that doesn’t flinch.', metric: '0 outage', accent: '#ef4444' },
+    { n: '08', kicker: 'Low touch', title: 'Practically maintenance-free', detail: 'No moving parts, weather-sealed glass, IP67 inverters. A wipe-down twice a year is all it asks for.', metric: '<2 hr/yr', accent: '#eab308' },
+  ];
+
+  // ============ WHY RADION POWER - 8 POINTS ============
+  const whyPoints = [
+    { num: '01', title: '1000+ rooftops energised', detail: 'A decade of installs across 14 Indian states, from Mumbai high-rises to Rajasthan farms.' },
+    { num: '02', title: 'In-house engineering team', detail: 'No middlemen. Our own electrical, civil and design engineers handle every project end-to-end.' },
+    { num: '03', title: 'Tier-1 panels only', detail: 'Waaree, Adani, JinkoSolar, Vikram Solar — Bloomberg-rated Tier 1 modules, never imitation.' },
+    { num: '04', title: '25-year manufacturer warranty', detail: 'Linear performance warranty on panels, 10-year product warranty on inverters, written into every contract.' },
+    { num: '05', title: 'Pan-India service network', detail: 'On-ground support across 40+ cities. Average response time under 24 hours for service tickets.' },
+    { num: '06', title: 'Free site survey & design', detail: 'A senior engineer visits, evaluates your roof, shadow profile and consumption — zero obligation.' },
+    { num: '07', title: 'PM Surya Ghar subsidy desk', detail: 'We file the National Portal application, coordinate the DISCOM inspection and chase the subsidy disbursal.' },
+    { num: '08', title: '24/7 monitoring + app', detail: 'Watch every kWh in real time from your phone. We get alerts before you do — and dispatch before you ask.' },
+  ];
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!form.name || !form.phone || !form.city || !form.state || !form.propertyType) {
+      toast.error('Please fill all required fields (Name, Phone, City, State, Property Type).');
+      return;
+    }
+    if (!/^[6-9]\d{9}$/.test(form.phone.replace(/\s|-/g, ''))) {
+      toast.error('Please enter a valid 10-digit Indian mobile number.');
+      return;
+    }
+    setSubmitting(true);
+    // Backend hookup coming in next iteration. For now, simulate success.
+    setTimeout(() => {
+      setSubmitting(false);
+      toast.success('Thanks ' + form.name.split(' ')[0] + '! Our solar advisor will call you within 24 hours.');
+      setForm({ name: '', phone: '', email: '', city: '', state: '', propertyType: '' });
+    }, 800);
+  };
+
+  const active = systems[activeSystem];
+
   return (
     <div className="min-h-screen bg-white overflow-hidden">
-      {/* Hero Section */}
+      {/* ============ HERO ============ */}
       <section className="relative h-screen flex items-center overflow-hidden">
-        <div 
+        <div
           className="absolute inset-0 z-0"
           style={{
             backgroundImage: `url('https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?crop=entropy&cs=srgb&fm=jpg&q=85')`,
             backgroundSize: 'cover',
-            backgroundPosition: 'center'
+            backgroundPosition: 'center',
           }}
         >
           <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-black/40"></div>
@@ -184,14 +391,14 @@ const Home = () => {
               Harness the sun's potential and reduce your carbon footprint. Discover affordable, sustainable solar solutions designed for a brighter tomorrow.
             </p>
             <div className="flex flex-wrap gap-4">
-              <Link to="/contact">
-                <Button size="lg" className="h-14 px-8 text-lg bg-white text-primary hover:bg-gray-100">
+              <a href="#lead-form">
+                <Button data-testid="hero-get-started-btn" size="lg" className="h-14 px-8 text-lg bg-white text-primary hover:bg-gray-100">
                   Get Started
                   <ChevronRight className="ml-2" size={20} />
                 </Button>
-              </Link>
+              </a>
               <Link to="/calculator">
-                <Button size="lg" variant="outline" className="h-14 px-8 text-lg border-white text-white hover:bg-white/10">
+                <Button data-testid="hero-calculate-btn" size="lg" variant="outline" className="h-14 px-8 text-lg border-white text-white hover:bg-white/10">
                   Calculate Savings
                 </Button>
               </Link>
@@ -200,313 +407,347 @@ const Home = () => {
         </div>
       </section>
 
-      {/* System Types Section */}
+      {/* ============ SYSTEM CAROUSEL ============ */}
       <section className="py-20 md:py-32 bg-gradient-to-b from-white to-gray-50">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-20 fade-in-up">
-            <span className="text-sm uppercase tracking-wider text-primary font-semibold mb-4 block">(03)</span>
-            <h2 className="text-4xl md:text-6xl font-light mb-6 text-gray-900">
-              We offer smart solar solutions.
+          <div className="text-center mb-16 fade-in-up">
+            <span className="text-sm uppercase tracking-[0.3em] text-primary font-semibold mb-4 block">(03 Systems)</span>
+            <h2 className="text-4xl md:text-6xl font-light text-gray-900">
+              We offer <span className="italic font-serif">smart</span> solar solutions.
             </h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Choose the perfect system for your energy needs
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto mt-4">
+              Slide through the three architectures and pick the one that fits your roof.
             </p>
           </div>
 
-          {/* ON-GRID SYSTEM */}
-          <div className="max-w-7xl mx-auto mb-24 fade-in-up">
-            <div className="bg-white rounded-3xl shadow-2xl p-8 md:p-12 border border-gray-100">
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start mb-8">
-                <div className="lg:col-span-1">
-                  <div className="text-sm text-primary font-semibold mb-3">/01</div>
-                  <h3 className="text-3xl md:text-5xl font-bold mb-6 text-gray-900">
-                    On-Grid Solar System
-                  </h3>
-                  <p className="text-lg text-gray-600 mb-6 leading-relaxed">
-                    Connected directly to the power grid. Excess energy is fed back to the grid through net metering.
-                  </p>
-                  <div className="space-y-3">
-                    <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-lg">
-                      <div className="w-10 h-10 rounded-full bg-blue-500 text-white flex items-center justify-center font-bold">₹</div>
-                      <div>
-                        <div className="font-semibold text-gray-900">Lowest Cost</div>
-                        <div className="text-sm text-gray-600">No battery needed</div>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-3 p-3 bg-green-50 rounded-lg">
-                      <div className="w-10 h-10 rounded-full bg-green-500 text-white flex items-center justify-center font-bold">↻</div>
-                      <div>
-                        <div className="font-semibold text-gray-900">Net Metering</div>
-                        <div className="text-sm text-gray-600">Earn from excess</div>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-3 p-3 bg-purple-50 rounded-lg">
-                      <div className="w-10 h-10 rounded-full bg-purple-500 text-white flex items-center justify-center font-bold">90%</div>
-                      <div>
-                        <div className="font-semibold text-gray-900">Bill Savings</div>
-                        <div className="text-sm text-gray-600">Drastic reduction</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="lg:col-span-2">
-                  <div className="system-diagram ongrid-grid">
-                    <SunIllustration />
-                    
-                    {/* Row 1: Panels → Inverter → Home */}
-                    <div className="diagram-cell" style={{gridArea: 'panels'}}><SolarPanels /></div>
-                    <div className="diagram-cell" style={{gridArea: 'flow1'}}><HFlow color="blue" label="DC" /></div>
-                    <div className="diagram-cell" style={{gridArea: 'inverter'}}><Inverter /></div>
-                    <div className="diagram-cell" style={{gridArea: 'flow2'}}><HFlow color="green" label="AC" /></div>
-                    <div className="diagram-cell" style={{gridArea: 'home'}}><Home3D /></div>
-                    
-                    {/* Row 2: Vertical connection from Inverter to Grid (bidirectional - Net Metering) */}
-                    <div className="diagram-cell" style={{gridArea: 'vflow'}}>
-                      <VFlow color="green" label="Net Metering ↕" bidirectional={true} />
-                    </div>
-                    <div className="diagram-cell" style={{gridArea: 'grid'}}><UtilityMeter label="Power Grid" /></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* OFF-GRID SYSTEM */}
-          <div className="max-w-7xl mx-auto mb-24 fade-in-up">
-            <div className="bg-white rounded-3xl shadow-2xl p-8 md:p-12 border border-gray-100">
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start mb-8">
-                <div className="lg:col-span-2 lg:order-1 order-2">
-                  <div className="system-diagram offgrid-grid">
-                    <SunIllustration />
-                    
-                    {/* Row 1: Panels → MPPT → Battery */}
-                    <div className="diagram-cell" style={{gridArea: 'panels'}}><SolarPanels /></div>
-                    <div className="diagram-cell" style={{gridArea: 'flow1'}}><HFlow color="blue" label="DC" /></div>
-                    <div className="diagram-cell" style={{gridArea: 'mppt'}}>
-                      <div className="charge-controller-3d">
-                        <div className="controller-body">
-                          <div className="controller-display">
-                            <div className="display-digit">8</div>
-                            <div className="display-digit">8</div>
-                            <div className="display-digit">%</div>
-                          </div>
-                          <div className="controller-text">MPPT</div>
-                        </div>
-                        <div className="component-label">MPPT Controller</div>
-                      </div>
-                    </div>
-                    <div className="diagram-cell" style={{gridArea: 'flow2'}}><HFlow color="orange" label="DC" /></div>
-                    <div className="diagram-cell" style={{gridArea: 'battery'}}><Battery count={3} label="Battery Bank" /></div>
-                    
-                    {/* Row 2: Battery → DOWN to Inverter (directly below Battery) */}
-                    <div className="diagram-cell" style={{gridArea: 'vflow'}}>
-                      <VFlow color="orange" label="DC" />
-                    </div>
-                    <div className="diagram-cell" style={{gridArea: 'inv2'}}><Inverter /></div>
-                    <div className="diagram-cell" style={{gridArea: 'flow3'}}><HFlow color="green" label="AC" direction="left" /></div>
-                    <div className="diagram-cell" style={{gridArea: 'appliances'}}>
-                      <div className="appliances-3d">
-                        <div className="appliance fridge"></div>
-                        <div className="appliance light-bulb">
-                          <div className="bulb"></div>
-                          <div className="bulb-glow"></div>
-                        </div>
-                        <div className="appliance ac-unit"></div>
-                        <div className="component-label">Appliances</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="lg:col-span-1 lg:order-2 order-1">
-                  <div className="text-sm text-primary font-semibold mb-3">/02</div>
-                  <h3 className="text-3xl md:text-5xl font-bold mb-6 text-gray-900">
-                    Off-Grid Solar System
-                  </h3>
-                  <p className="text-lg text-gray-600 mb-6 leading-relaxed">
-                    Complete energy independence with battery storage. Perfect for remote locations.
-                  </p>
-                  <div className="space-y-3">
-                    <div className="flex items-center gap-3 p-3 bg-orange-50 rounded-lg">
-                      <div className="w-10 h-10 rounded-full bg-orange-500 text-white flex items-center justify-center font-bold">⚡</div>
-                      <div>
-                        <div className="font-semibold text-gray-900">100% Independent</div>
-                        <div className="text-sm text-gray-600">No grid needed</div>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-lg">
-                      <div className="w-10 h-10 rounded-full bg-blue-500 text-white flex items-center justify-center font-bold">24</div>
-                      <div>
-                        <div className="font-semibold text-gray-900">24/7 Backup</div>
-                        <div className="text-sm text-gray-600">Always powered</div>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-3 p-3 bg-green-50 rounded-lg">
-                      <div className="w-10 h-10 rounded-full bg-green-500 text-white flex items-center justify-center font-bold">📍</div>
-                      <div>
-                        <div className="font-semibold text-gray-900">Remote Ready</div>
-                        <div className="text-sm text-gray-600">Anywhere works</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* HYBRID SYSTEM */}
           <div className="max-w-7xl mx-auto fade-in-up">
-            <div className="bg-white rounded-3xl shadow-2xl p-8 md:p-12 border border-gray-100">
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start mb-8">
-                <div className="lg:col-span-1">
-                  <div className="text-sm text-primary font-semibold mb-3">/03</div>
-                  <h3 className="text-3xl md:text-5xl font-bold mb-6 text-gray-900">
-                    Hybrid Solar System
-                  </h3>
-                  <p className="text-lg text-gray-600 mb-6 leading-relaxed">
-                    Best of both worlds — combines grid connection with battery backup.
-                  </p>
-                  <div className="space-y-3">
-                    <div className="flex items-center gap-3 p-3 bg-purple-50 rounded-lg">
-                      <div className="w-10 h-10 rounded-full bg-purple-500 text-white flex items-center justify-center font-bold">★</div>
-                      <div>
-                        <div className="font-semibold text-gray-900">Best of Both</div>
-                        <div className="text-sm text-gray-600">Grid + Battery</div>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-lg">
-                      <div className="w-10 h-10 rounded-full bg-blue-500 text-white flex items-center justify-center font-bold">⚙</div>
-                      <div>
-                        <div className="font-semibold text-gray-900">Smart Control</div>
-                        <div className="text-sm text-gray-600">AI optimized</div>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-3 p-3 bg-green-50 rounded-lg">
-                      <div className="w-10 h-10 rounded-full bg-green-500 text-white flex items-center justify-center font-bold">✓</div>
-                      <div>
-                        <div className="font-semibold text-gray-900">Max Reliability</div>
-                        <div className="text-sm text-gray-600">Never lose power</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+            <div className="system-carousel relative">
+              {/* Carousel arrows */}
+              <button
+                data-testid="system-carousel-prev"
+                onClick={goPrev}
+                aria-label="Previous system"
+                className="carousel-arrow carousel-arrow-left"
+              >
+                <ChevronLeft size={28} />
+              </button>
+              <button
+                data-testid="system-carousel-next"
+                onClick={goNext}
+                aria-label="Next system"
+                className="carousel-arrow carousel-arrow-right"
+              >
+                <ChevRight size={28} />
+              </button>
 
-                <div className="lg:col-span-2">
-                  <div className="system-diagram hybrid-grid">
-                    <SunIllustration />
-                    
-                    {/* Row 1: Panels → Hybrid Inverter → Home */}
-                    <div className="diagram-cell" style={{gridArea: 'panels'}}><SolarPanels /></div>
-                    <div className="diagram-cell" style={{gridArea: 'flow1'}}><HFlow color="blue" label="DC" /></div>
-                    <div className="diagram-cell" style={{gridArea: 'inverter'}}>
-                      <div className="hybrid-inverter-3d">
-                        <div className="hybrid-body">
-                          <div className="hybrid-screen">
-                            <div className="hybrid-icon">⚡</div>
-                            <div className="hybrid-status">SMART</div>
-                          </div>
-                          <div className="hybrid-text">HYBRID</div>
-                          <div className="hybrid-ports">
-                            <div className="port-indicator active"></div>
-                            <div className="port-indicator active"></div>
-                            <div className="port-indicator active"></div>
+              {/* Slide */}
+              <div className="carousel-slide bg-white rounded-3xl shadow-2xl p-8 md:p-12 border border-gray-100" key={active.key}>
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+                  <div className="lg:col-span-1">
+                    <div className="flex items-baseline gap-3 mb-3">
+                      <span className="text-sm font-semibold" style={{ color: active.accent }}>/{active.number}</span>
+                      <span className="text-xs uppercase tracking-widest text-gray-400">{active.subtitle}</span>
+                    </div>
+                    <h3 className="text-4xl md:text-6xl font-bold mb-6 text-gray-900 leading-[0.95]">
+                      {active.title}
+                      <span className="block text-gray-400 font-light text-2xl md:text-3xl mt-2">Solar System</span>
+                    </h3>
+                    <p className="text-lg text-gray-600 mb-6 leading-relaxed">{active.description}</p>
+                    <div className="space-y-3">
+                      {active.perks.map((perk, i) => (
+                        <div key={i} className="flex items-center gap-3 p-3 rounded-lg" style={{ background: `${active.accent}15` }}>
+                          <div className="w-10 h-10 rounded-full text-white flex items-center justify-center font-bold flex-shrink-0" style={{ background: active.accent }}>{perk.mark}</div>
+                          <div>
+                            <div className="font-semibold text-gray-900">{perk.label}</div>
+                            <div className="text-sm text-gray-600">{perk.sub}</div>
                           </div>
                         </div>
-                        <div className="component-label">Hybrid Inverter</div>
-                      </div>
+                      ))}
                     </div>
-                    <div className="diagram-cell" style={{gridArea: 'flow2'}}><HFlow color="green" label="AC" /></div>
-                    <div className="diagram-cell" style={{gridArea: 'home'}}><Home3D /></div>
-                    
-                    {/* Bidirectional vertical flows */}
-                    <div className="diagram-cell" style={{gridArea: 'vflow_battery'}}>
-                      <VFlow color="orange" label="Charge ↕" bidirectional={true} />
-                    </div>
-                    <div className="diagram-cell" style={{gridArea: 'vflow_grid'}}>
-                      <VFlow color="green" label="Import/Export ↕" bidirectional={true} />
-                    </div>
-                    
-                    {/* Battery and Grid below */}
-                    <div className="diagram-cell" style={{gridArea: 'battery'}}><Battery count={2} label="Battery" /></div>
-                    <div className="diagram-cell" style={{gridArea: 'grid'}}><UtilityMeter label="Power Grid" /></div>
+                  </div>
+
+                  <div className="lg:col-span-2">
+                    {active.diagram}
                   </div>
                 </div>
+              </div>
+
+              {/* Dots */}
+              <div className="carousel-dots">
+                {systems.map((s, i) => (
+                  <button
+                    key={s.key}
+                    data-testid={`system-carousel-dot-${i}`}
+                    onClick={() => setActiveSystem(i)}
+                    aria-label={`Show ${s.title}`}
+                    className={`carousel-dot ${i === activeSystem ? 'active' : ''}`}
+                  >
+                    <span className="dot-label">{s.title}</span>
+                  </button>
+                ))}
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Large Image Split Section */}
-      <section className="relative min-h-screen">
-        <div className="grid grid-cols-1 lg:grid-cols-2 min-h-screen">
-          <div 
-            className="relative h-96 lg:h-auto bg-cover bg-center"
-            style={{
-              backgroundImage: `url('https://images.pexels.com/photos/16427010/pexels-photo-16427010.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940')`
-            }}
-          >
-            <div className="absolute inset-0 bg-black/20"></div>
-          </div>
-          
-          <div className="flex items-center justify-center p-8 md:p-16 bg-gray-50">
-            <div className="max-w-xl">
-              <h2 className="text-4xl md:text-6xl font-light mb-8 text-gray-900">
-                Through solar energy. We're here to guide you every step of the way
+      {/* ============ 8 BENEFITS - EDITORIAL ============ */}
+      <section className="benefits-editorial py-24 md:py-32 bg-[#0a0a0b] text-white relative overflow-hidden">
+        <div className="benefits-grain"></div>
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-20 fade-in-up">
+            <div>
+              <span className="text-xs uppercase tracking-[0.4em] text-amber-400 mb-4 block">(Eight reasons)</span>
+              <h2 className="text-5xl md:text-7xl font-light leading-[0.95] max-w-3xl">
+                Why a Radion rooftop<br />
+                is the <span className="italic font-serif text-amber-400">smartest</span> rupee<br />
+                you'll spend this decade.
               </h2>
-              <p className="text-lg text-gray-600 mb-8 leading-relaxed">
-                — from consultation to installation and beyond.
+            </div>
+            <div className="text-gray-400 text-sm max-w-xs md:text-right">
+              Scroll through. No grids, no clichés — just eight uncompromising arguments for solar.
+            </div>
+          </div>
+
+          <div className="benefits-list">
+            {benefits.map((b, idx) => (
+              <article
+                key={b.n}
+                className={`benefit-row fade-in-up ${idx % 2 === 0 ? 'benefit-row-left' : 'benefit-row-right'}`}
+                data-testid={`benefit-${b.n}`}
+                style={{ '--accent': b.accent }}
+              >
+                <span className="benefit-number" aria-hidden="true">{b.n}</span>
+                <div className="benefit-content">
+                  <span className="benefit-kicker">— {b.kicker}</span>
+                  <h3 className="benefit-title">{b.title}</h3>
+                  <p className="benefit-detail">{b.detail}</p>
+                </div>
+                <div className="benefit-metric">
+                  <span className="metric-bar" style={{ background: b.accent }}></span>
+                  <span className="metric-value">{b.metric}</span>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ============ LEAD FORM ============ */}
+      <section id="lead-form" className="py-24 md:py-32 bg-gradient-to-br from-amber-50 via-white to-blue-50 relative overflow-hidden">
+        <div className="absolute -top-20 -right-20 w-96 h-96 rounded-full bg-amber-300/30 blur-3xl"></div>
+        <div className="absolute -bottom-20 -left-20 w-96 h-96 rounded-full bg-blue-300/30 blur-3xl"></div>
+
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start">
+            {/* Left pitch */}
+            <div className="lg:col-span-5 lg:sticky lg:top-24">
+              <span className="text-xs uppercase tracking-[0.4em] text-primary font-semibold mb-4 block">(Free consultation)</span>
+              <h2 className="text-5xl md:text-6xl font-light leading-[1.0] text-gray-900 mb-6">
+                Tell us about your roof.<br />
+                <span className="italic font-serif">We'll do</span><br />
+                the rest.
+              </h2>
+              <p className="text-lg text-gray-600 mb-8 max-w-md leading-relaxed">
+                A senior solar advisor will call you within 24 hours with a custom system design, accurate ROI numbers and your eligible PM Surya Ghar subsidy — at no cost, no obligation.
               </p>
-              <Link to="/about">
-                <Button size="lg">
-                  Learn About Us
-                  <ArrowRight className="ml-2" size={20} />
+
+              <div className="lead-promises">
+                <div className="lead-promise"><span>✦</span>Free on-site survey worth ₹2,500</div>
+                <div className="lead-promise"><span>✦</span>End-to-end subsidy paperwork</div>
+                <div className="lead-promise"><span>✦</span>25-year performance warranty</div>
+              </div>
+            </div>
+
+            {/* Right form */}
+            <div className="lg:col-span-7">
+              <form onSubmit={handleSubmit} className="lead-form bg-white/80 backdrop-blur-md rounded-3xl p-8 md:p-12 shadow-2xl border border-white" data-testid="home-lead-form">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="space-y-2">
+                    <Label htmlFor="lf-name" className="text-xs uppercase tracking-widest text-gray-500 flex items-center gap-2">
+                      <User size={12} /> Full Name <span className="text-red-500">*</span>
+                    </Label>
+                    <Input
+                      id="lf-name"
+                      data-testid="lead-form-name"
+                      placeholder="Rahul Sharma"
+                      value={form.name}
+                      onChange={(e) => setForm({ ...form, name: e.target.value })}
+                      className="h-12 rounded-xl border-gray-200"
+                    />
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label htmlFor="lf-phone" className="text-xs uppercase tracking-widest text-gray-500 flex items-center gap-2">
+                      <Phone size={12} /> Phone <span className="text-red-500">*</span>
+                    </Label>
+                    <Input
+                      id="lf-phone"
+                      data-testid="lead-form-phone"
+                      type="tel"
+                      placeholder="98765 43210"
+                      value={form.phone}
+                      onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                      className="h-12 rounded-xl border-gray-200"
+                    />
+                  </div>
+
+                  <div className="space-y-2 md:col-span-2">
+                    <Label htmlFor="lf-email" className="text-xs uppercase tracking-widest text-gray-500 flex items-center gap-2">
+                      <Mail size={12} /> Email <span className="text-gray-400 normal-case tracking-normal text-[10px]">(optional)</span>
+                    </Label>
+                    <Input
+                      id="lf-email"
+                      data-testid="lead-form-email"
+                      type="email"
+                      placeholder="rahul@example.com"
+                      value={form.email}
+                      onChange={(e) => setForm({ ...form, email: e.target.value })}
+                      className="h-12 rounded-xl border-gray-200"
+                    />
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label className="text-xs uppercase tracking-widest text-gray-500 flex items-center gap-2">
+                      <MapPin size={12} /> State <span className="text-red-500">*</span>
+                    </Label>
+                    <Select value={form.state} onValueChange={(v) => setForm({ ...form, state: v })}>
+                      <SelectTrigger data-testid="lead-form-state" className="h-12 rounded-xl border-gray-200">
+                        <SelectValue placeholder="Select your state" />
+                      </SelectTrigger>
+                      <SelectContent className="max-h-60">
+                        {INDIAN_STATES.map((s) => (
+                          <SelectItem key={s} value={s}>{s}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label className="text-xs uppercase tracking-widest text-gray-500 flex items-center gap-2">
+                      <MapPin size={12} /> City <span className="text-red-500">*</span>
+                    </Label>
+                    <Select value={form.city} onValueChange={(v) => setForm({ ...form, city: v })}>
+                      <SelectTrigger data-testid="lead-form-city" className="h-12 rounded-xl border-gray-200">
+                        <SelectValue placeholder="Select your city" />
+                      </SelectTrigger>
+                      <SelectContent className="max-h-60">
+                        {TOP_CITIES.map((c) => (
+                          <SelectItem key={c} value={c}>{c}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  <div className="space-y-2 md:col-span-2">
+                    <Label className="text-xs uppercase tracking-widest text-gray-500 flex items-center gap-2">
+                      <HomeIcon size={12} /> Property Type <span className="text-red-500">*</span>
+                    </Label>
+                    <Select value={form.propertyType} onValueChange={(v) => setForm({ ...form, propertyType: v })}>
+                      <SelectTrigger data-testid="lead-form-property" className="h-12 rounded-xl border-gray-200">
+                        <SelectValue placeholder="What kind of property?" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {PROPERTY_TYPES.map((p) => (
+                          <SelectItem key={p} value={p}>{p}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
+
+                <Button
+                  data-testid="lead-form-submit"
+                  type="submit"
+                  disabled={submitting}
+                  size="lg"
+                  className="w-full mt-8 h-14 text-base font-semibold rounded-xl bg-gray-900 hover:bg-gray-800 text-white"
+                >
+                  {submitting ? 'Sending…' : (
+                    <>
+                      Request Free Consultation
+                      <Send className="ml-2" size={18} />
+                    </>
+                  )}
                 </Button>
-              </Link>
+
+                <p className="text-xs text-gray-500 mt-4 text-center">
+                  By submitting, you agree to be contacted by Radion Power. We never spam.
+                </p>
+              </form>
             </div>
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
+      {/* ============ WHY RADION POWER - 8 POINTS ============ */}
+      <section className="why-radion py-24 md:py-32 bg-white relative overflow-hidden">
+        <div className="container mx-auto px-4">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
+            {/* Sticky heading */}
+            <div className="lg:col-span-5 lg:sticky lg:top-24 self-start">
+              <span className="text-xs uppercase tracking-[0.4em] text-primary font-semibold mb-4 block">(Why us)</span>
+              <h2 className="text-5xl md:text-7xl font-light leading-[0.95] text-gray-900 mb-6">
+                Why <span className="italic font-serif">Radion</span><br />
+                Power?
+              </h2>
+              <div className="w-20 h-[2px] bg-gray-900 mb-6"></div>
+              <p className="text-lg text-gray-600 leading-relaxed max-w-md">
+                We don't sell panels. We engineer outcomes — measured in rupees, kilowatt-hours and quiet weekends with the lights on.
+              </p>
+            </div>
+
+            {/* Stream of points */}
+            <div className="lg:col-span-7">
+              <ol className="why-list">
+                {whyPoints.map((p, i) => (
+                  <li key={p.num} className="why-row fade-in-up" data-testid={`why-point-${p.num}`}>
+                    <div className="why-row-meta">
+                      <span className="why-num">{p.num}</span>
+                      <span className="why-bar"></span>
+                    </div>
+                    <div className="why-row-body">
+                      <h3 className="why-title">{p.title}</h3>
+                      <p className="why-detail">{p.detail}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============ CTA ============ */}
       <section className="py-32 bg-primary text-white relative overflow-hidden">
         <div className="absolute inset-0 opacity-10">
           <div className="absolute top-20 right-20 w-96 h-96 bg-white rounded-full blur-3xl"></div>
           <div className="absolute bottom-20 left-20 w-96 h-96 bg-cyan-300 rounded-full blur-3xl"></div>
         </div>
         <div className="container mx-auto px-4 text-center relative z-10">
-          <h2 className="text-5xl md:text-7xl font-light mb-8">
-            Ready to start saving?
-          </h2>
+          <h2 className="text-5xl md:text-7xl font-light mb-8">Ready to start saving?</h2>
           <p className="text-xl md:text-2xl mb-12 max-w-2xl mx-auto opacity-90">
             Get a free consultation and customized solar proposal today.
           </p>
           <div className="flex flex-wrap justify-center gap-6">
             <Link to="/calculator">
-              <Button size="lg" variant="secondary" className="h-16 px-10 text-lg">
+              <Button data-testid="cta-calculate-btn" size="lg" variant="secondary" className="h-16 px-10 text-lg">
                 Calculate Savings
               </Button>
             </Link>
-            <Link to="/contact">
-              <Button size="lg" variant="outline" className="h-16 px-10 text-lg border-white text-white hover:bg-white hover:text-primary">
+            <a href="#lead-form">
+              <Button data-testid="cta-quote-btn" size="lg" variant="outline" className="h-16 px-10 text-lg border-white text-white hover:bg-white hover:text-primary">
                 Get Free Quote
+                <ArrowRight className="ml-2" size={20} />
               </Button>
-            </Link>
+            </a>
           </div>
         </div>
       </section>
 
       <style>{`
-        .fade-in-up {
-          opacity: 0;
-          transform: translateY(30px);
-          transition: opacity 0.8s ease, transform 0.8s ease;
-        }
-        .fade-in-up.visible {
-          opacity: 1;
-          transform: translateY(0);
-        }
+        .fade-in-up { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+        .fade-in-up.visible { opacity: 1; transform: translateY(0); }
       `}</style>
     </div>
   );
