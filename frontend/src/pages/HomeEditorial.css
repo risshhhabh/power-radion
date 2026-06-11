@@ -43,10 +43,39 @@
 .carousel-arrow-left  { left: -28px; }
 .carousel-arrow-right { right: -28px; }
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
+  /* Tablet: arrows hug card edges */
+  .carousel-arrow-left  { left: 6px; }
+  .carousel-arrow-right { right: 6px; }
+  .carousel-arrow { width: 44px; height: 44px; }
+}
+
+@media (max-width: 540px) {
+  /* Phone: arrows move down beside the dots for clarity */
+  .system-carousel {
+    padding-bottom: 8px;
+  }
+  .carousel-arrow {
+    width: 40px;
+    height: 40px;
+    top: auto;
+    bottom: -56px;
+    transform: none;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.06);
+  }
+  .carousel-arrow:hover {
+    transform: scale(1.05);
+  }
   .carousel-arrow-left  { left: 8px; }
   .carousel-arrow-right { right: 8px; }
-  .carousel-arrow { width: 44px; height: 44px; }
+  .carousel-dots {
+    margin-top: 20px;
+    padding: 0 56px;
+  }
+  .carousel-dot {
+    padding: 8px 14px;
+    font-size: 12px;
+  }
 }
 
 .carousel-dots {

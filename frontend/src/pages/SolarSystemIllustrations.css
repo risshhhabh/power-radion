@@ -899,32 +899,182 @@
 
 /* ============ RESPONSIVE ============ */
 @media (max-width: 1024px) {
+  /* Tablet & phone: stack everything vertically */
   .ongrid-grid,
   .offgrid-grid,
   .hybrid-grid {
     grid-template-columns: 1fr;
     grid-template-rows: auto;
     grid-template-areas: none;
-    gap: 25px;
+    gap: 20px;
   }
 
   .diagram-cell {
     grid-area: auto !important;
   }
 
+  .system-diagram {
+    padding: 36px 18px 28px;
+  }
+
+  /* Flows become compact vertical down-arrows (clean, no rotate hack) */
   .h-flow {
-    width: 60px;
-    transform: rotate(90deg);
+    width: 32px;
+    height: 44px;
+    transform: none;
+    flex-direction: column;
+  }
+
+  .h-flow .h-flow-track {
+    width: 3px;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.08));
+  }
+
+  .h-flow .h-flow-track::after {
+    /* down-arrow */
+    right: auto;
+    left: 50%;
+    top: auto;
+    bottom: -7px;
+    transform: translateX(-50%);
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 10px solid rgba(0, 0, 0, 0.3);
+    border-bottom: 0;
+  }
+
+  /* Left-direction flow becomes an up-arrow */
+  .h-flow-left .h-flow-track::after {
+    bottom: auto;
+    top: -7px;
+    border-top: 0;
+    border-bottom: 10px solid rgba(0, 0, 0, 0.3);
+  }
+
+  .h-flow .h-flow-particle {
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+    animation: hFlowParticleVertical 2.5s linear infinite;
+  }
+
+  .h-flow-left .h-flow-particle {
+    animation: hFlowParticleVerticalReverse 2.5s linear infinite;
+  }
+
+  @keyframes hFlowParticleVertical {
+    0%   { top: 0%;  opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 1; }
+    100% { top: 90%; opacity: 0; }
+  }
+
+  @keyframes hFlowParticleVerticalReverse {
+    0%   { top: 90%; opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 1; }
+    100% { top: 0%; opacity: 0; }
+  }
+
+  .h-flow-label {
+    top: 50%;
+    left: 100%;
+    transform: translateY(-50%);
+    margin-left: 8px;
+    font-size: 9px;
+    padding: 1px 7px;
+    white-space: nowrap;
   }
 
   .v-flow {
-    height: 60px;
+    height: 44px;
   }
 
   .sun-illustration {
     position: relative;
     top: auto;
     left: auto;
-    margin: 0 auto 10px;
+    margin: 0 auto 6px;
+    width: 50px;
+    height: 50px;
+  }
+}
+
+/* Phone: aggressively compress component sizes */
+@media (max-width: 540px) {
+  .system-diagram {
+    padding: 28px 10px 22px;
+    gap: 14px;
+  }
+
+  /* Solar panels */
+  .solar-panels-3d { width: 82px; height: 130px; }
+  .panel  { width: 74px; height: 34px; }
+  .panel-1 { top: 0; }
+  .panel-2 { top: 42px; }
+  .panel-3 { top: 84px; }
+
+  /* Inverter / Meter / Controller */
+  .inverter-3d,
+  .utility-meter-3d,
+  .charge-controller-3d {
+    width: 74px;
+    height: 108px;
+  }
+  .inverter-body,
+  .meter-body,
+  .controller-body {
+    width: 70px;
+    height: 90px;
+    padding: 6px;
+  }
+  .inverter-screen { height: 38px; margin-bottom: 5px; padding: 4px; }
+  .meter-display { padding: 4px; margin-bottom: 5px; }
+  .meter-digit { font-size: 12px; }
+  .display-digit { font-size: 13px; }
+  .controller-display { padding: 5px; margin-bottom: 6px; }
+  .inverter-text,
+  .meter-label-text,
+  .controller-text { font-size: 9px; }
+
+  /* Home */
+  .home-3d { width: 100px; height: 128px; }
+  .home-roof {
+    border-left-width: 50px;
+    border-right-width: 50px;
+    border-bottom-width: 40px;
+  }
+  .home-body { width: 86px; height: 72px; padding: 7px; }
+  .home-window { width: 18px; height: 18px; top: -18px; }
+  .home-door { width: 16px; height: 28px; }
+  .home-light { top: 60px; }
+
+  /* Hybrid inverter */
+  .hybrid-inverter-3d { width: 84px; height: 124px; }
+  .hybrid-body { width: 78px; height: 105px; padding: 6px; }
+  .hybrid-screen { height: 40px; }
+  .hybrid-icon { font-size: 15px; }
+  .hybrid-status { font-size: 7px; }
+  .hybrid-text { font-size: 8px; margin-bottom: 5px; }
+
+  /* Batteries */
+  .battery-bank-3d { padding: 12px 8px; gap: 4px; }
+  .battery { width: 26px; }
+  .battery-body { width: 22px; height: 46px; }
+  .battery-terminal { font-size: 9px; }
+
+  /* Appliances */
+  .appliances-3d { gap: 6px; padding: 8px; }
+  .fridge { width: 26px; height: 50px; }
+  .light-bulb { width: 22px; height: 32px; }
+  .bulb { width: 16px; height: 20px; }
+  .ac-unit { width: 32px; height: 16px; }
+
+  /* Labels */
+  .component-label {
+    font-size: 10px;
+    padding: 2px 8px;
+    bottom: -22px;
   }
 }

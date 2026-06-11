@@ -462,8 +462,8 @@ const Home = () => {
               </button>
 
               {/* Slide */}
-              <div className="carousel-slide bg-white rounded-3xl shadow-2xl p-8 md:p-12 border border-gray-100" key={active.key}>
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+              <div className="carousel-slide bg-white rounded-3xl shadow-2xl p-4 sm:p-8 md:p-12 border border-gray-100" key={active.key}>
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 items-start">
                   <div className="lg:col-span-1">
                     <div className="flex items-baseline gap-3 mb-3">
                       <span className="text-sm font-semibold" style={{ color: active.accent }}>/{active.number}</span>
