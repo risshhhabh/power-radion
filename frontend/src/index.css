@@ -2,6 +2,14 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Permanently hide the Emergent platform badge */
+#emergent-badge {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 
 body {
