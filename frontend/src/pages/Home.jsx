@@ -114,6 +114,7 @@ const PROPERTY_TYPES = [
 
 const Home = () => {
   const [activeSystem, setActiveSystem] = useState(0);
+  const [testimonialIdx, setTestimonialIdx] = useState(0);
   const [form, setForm] = useState({
     name: '',
     phone: '',
@@ -138,6 +139,39 @@ const Home = () => {
     handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  // Auto-rotate the mobile testimonials carousel every 5 s.
+  // Pauses while the user is mid-swipe (touchStartX is set).
+  const touchStartXRef = useRef(null);
+  const touchDeltaXRef = useRef(0);
+  useEffect(() => {
+    const id = setInterval(() => {
+      if (touchStartXRef.current === null) {
+        setTestimonialIdx((i) => (i + 1) % testimonials.length);
+      }
+    }, 5000);
+    return () => clearInterval(id);
+  }, []);
+
+  const goTestimonial = (delta) =>
+    setTestimonialIdx((i) => (i + delta + testimonials.length) % testimonials.length);
+
+  const onTestimonialTouchStart = (e) => {
+    touchStartXRef.current = e.touches[0].clientX;
+    touchDeltaXRef.current = 0;
+  };
+  const onTestimonialTouchMove = (e) => {
+    if (touchStartXRef.current === null) return;
+    touchDeltaXRef.current = e.touches[0].clientX - touchStartXRef.current;
+  };
+  const onTestimonialTouchEnd = () => {
+    const d = touchDeltaXRef.current;
+    if (Math.abs(d) > 40) {
+      goTestimonial(d < 0 ? 1 : -1);
+    }
+    touchStartXRef.current = null;
+    touchDeltaXRef.current = 0;
+  };
 
   // ============ 3D ILLUSTRATION SUB-COMPONENTS ============
   const SunIllustration = () => (
@@ -767,7 +801,8 @@ const Home = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6 max-w-6xl mx-auto">
+          {/* Desktop / tablet grid (md+) */}
+          <div className="hidden md:grid grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6 max-w-6xl mx-auto">
             {testimonials.map((t) => (
               <article
                 key={t.id}
@@ -801,6 +836,93 @@ const Home = () => {
                 </div>
               </article>
             ))}
+          </div>
+
+          {/* Mobile swipeable carousel (< md) */}
+          <div className="md:hidden max-w-md mx-auto">
+            <div
+              className="testimonial-mobile-track relative overflow-hidden rounded-2xl"
+              onTouchStart={onTestimonialTouchStart}
+              onTouchMove={onTestimonialTouchMove}
+              onTouchEnd={onTestimonialTouchEnd}
+              data-testid="testimonial-mobile-carousel"
+            >
+              <div
+                className="flex transition-transform duration-500 ease-out"
+                style={{ transform: `translateX(-${testimonialIdx * 100}%)` }}
+              >
+                {testimonials.map((t) => (
+                  <article
+                    key={t.id}
+                    className="testimonial-card relative w-full flex-shrink-0 bg-white rounded-2xl p-6 shadow-sm border border-gray-100"
+                  >
+                    <div className="absolute -top-3 -left-2 text-6xl text-emerald-100 font-serif leading-none select-none" aria-hidden>“</div>
+                    <div className="relative">
+                      <div className="flex items-center gap-1 mb-3" aria-label={`${t.rating} out of 5`}>
+                        {Array.from({ length: t.rating || 5 }).map((_, i) => (
+                          <Star key={i} size={14} fill="#f59e0b" stroke="#f59e0b" />
+                        ))}
+                      </div>
+                      <p className="text-sm text-gray-700 leading-relaxed mb-5 min-h-[10rem]">
+                        {t.comment}
+                      </p>
+                      <div className="pt-4 border-t border-gray-100 flex items-start justify-between gap-3">
+                        <div className="min-w-0">
+                          <div className="font-semibold text-gray-900 text-sm truncate">{t.name}</div>
+                          <div className="text-xs text-gray-500 truncate">{t.location}</div>
+                        </div>
+                        {t.system && (
+                          <span className="flex-shrink-0 inline-block px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-semibold uppercase tracking-wider">
+                            {t.system}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+
+            {/* Controls: arrows + dots */}
+            <div className="flex items-center justify-center gap-4 mt-5">
+              <button
+                onClick={() => goTestimonial(-1)}
+                data-testid="testimonial-prev"
+                aria-label="Previous testimonial"
+                className="w-10 h-10 rounded-full bg-white border border-gray-200 flex items-center justify-center text-gray-700 hover:bg-gray-50 active:scale-95 transition shadow-sm"
+              >
+                <ChevronLeft size={18} />
+              </button>
+
+              <div className="flex items-center gap-2" aria-label="Carousel position">
+                {testimonials.map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => setTestimonialIdx(i)}
+                    data-testid={`testimonial-dot-${i}`}
+                    aria-label={`Show testimonial ${i + 1}`}
+                    className={`transition-all rounded-full ${
+                      i === testimonialIdx
+                        ? 'w-6 h-2 bg-emerald-500'
+                        : 'w-2 h-2 bg-gray-300'
+                    }`}
+                  />
+                ))}
+              </div>
+
+              <button
+                onClick={() => goTestimonial(1)}
+                data-testid="testimonial-next"
+                aria-label="Next testimonial"
+                className="w-10 h-10 rounded-full bg-white border border-gray-200 flex items-center justify-center text-gray-700 hover:bg-gray-50 active:scale-95 transition shadow-sm"
+              >
+                <ChevRight size={18} />
+              </button>
+            </div>
+
+            <p className="text-center text-[10px] uppercase tracking-[0.3em] text-gray-400 mt-3">
+              Swipe · {testimonialIdx + 1} of {testimonials.length}
+            </p>
           </div>
         </div>
       </section>
