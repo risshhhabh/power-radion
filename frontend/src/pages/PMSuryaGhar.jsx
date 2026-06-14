@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Check, FileText, BadgeCheck, ArrowRight, AlertTriangle, Phone, Globe, TrendingUp, Shield, Banknote, Home as HomeIcon, Building2 } from 'lucide-react';
+import { Check, BadgeCheck, ArrowRight, AlertTriangle, Phone, Globe, TrendingUp, Shield, Banknote, Home as HomeIcon, Building2 } from 'lucide-react';
 import { Badge } from '../components/ui/badge';
 import { Button } from '../components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
@@ -36,7 +36,7 @@ const PMSuryaGhar = () => {
     {
       step: "Step 4",
       title: "Choose Vendor & Install System",
-      description: "Select a registered vendor from the portal. Installation uses ALMM-listed panels and MNRE-empanelled hardware."
+      description: "Select a registered vendor from the portal. Installation uses ALMM-listed TATA Power Solar panels."
     },
     {
       step: "Step 5",
@@ -48,17 +48,6 @@ const PMSuryaGhar = () => {
       title: "Subsidy Credited via DBT",
       description: "Submit bank details — subsidy is credited directly to your Aadhaar-seeded bank account within 30 days."
     }
-  ];
-
-  const documents = [
-    "Aadhaar Card",
-    "Recent Electricity Bill",
-    "Property Ownership Proof",
-    "Bank Account (Aadhaar-seeded)",
-    "Cancelled Cheque",
-    "Passport Size Photo",
-    "Roof Photograph / Layout",
-    "Consumer Number"
   ];
 
   const subsidySlabs = [
@@ -117,7 +106,7 @@ const PMSuryaGhar = () => {
     },
     {
       question: "What are ALMM-listed panels and why are they required?",
-      answer: "ALMM (Approved List of Models & Manufacturers) is MNRE's certified list of solar panel brands. Only systems using ALMM-listed panels and MNRE-empanelled vendors qualify for the subsidy. We use Waaree, Adani, Tata Power, and Vikram Solar — all ALMM-approved."
+      answer: "ALMM (Approved List of Models & Manufacturers) is MNRE's certified list of solar panel brands. Only systems using ALMM-listed panels qualify for the subsidy. Radion Power uses TATA Power Solar panels — ALMM-approved."
     },
     {
       question: "How is the subsidy paid?",
@@ -176,7 +165,7 @@ const PMSuryaGhar = () => {
               <h3 className="font-semibold text-amber-900 mb-1">Important: Verify Subsidy Amount</h3>
               <p className="text-sm text-amber-800">
                 The <strong>maximum central government subsidy is ₹78,000</strong> (per the official MNRE portal). 
-                Some sources incorrectly mention higher figures — these may include <strong>state-level top-ups</strong> which vary by state (e.g., Uttar Pradesh adds an extra ₹30,000 via UPNEDA). 
+                In <strong>Uttar Pradesh</strong>, UPNEDA adds an extra <strong>₹30,000 state top-up</strong> — taking the total potential benefit to ₹1,08,000.
                 Always cross-check with <a href="https://pmsuryaghar.gov.in" target="_blank" rel="noopener noreferrer" className="underline font-medium">pmsuryaghar.gov.in</a>.
               </p>
             </div>
@@ -230,7 +219,7 @@ const PMSuryaGhar = () => {
                 </p>
                 <div className="flex flex-wrap gap-3">
                   <div className="px-4 py-2 bg-white border border-gray-200 rounded-full text-sm font-medium text-gray-700 shadow-sm">
-                    🇮🇳 MNRE Certified
+                    🇮🇳 UPNEDA Registered
                   </div>
                   <div className="px-4 py-2 bg-white border border-gray-200 rounded-full text-sm font-medium text-gray-700 shadow-sm">
                     💰 DBT Subsidy
@@ -403,72 +392,70 @@ const PMSuryaGhar = () => {
         </div>
       </section>
 
-      {/* Panel Specs */}
-      <section className="py-20 bg-white">
+      {/* UP State Subsidy — UPNEDA Top-up */}
+      <section className="py-12 md:py-20 bg-white">
         <div className="container mx-auto px-4">
           <div className="max-w-5xl mx-auto">
-            <div className="text-center mb-12">
-              <Badge className="mb-4">Technical Standards 2025–26</Badge>
-              <h2 className="text-3xl md:text-5xl font-bold mb-4">
-                Panel Specifications
+            <div className="text-center mb-10 md:mb-12">
+              <Badge className="mb-4">Uttar Pradesh State Subsidy</Badge>
+              <h2 className="text-2xl md:text-4xl lg:text-5xl font-bold mb-3 md:mb-4">
+                Extra ₹30,000 from UPNEDA
               </h2>
+              <p className="text-base md:text-lg text-muted-foreground max-w-3xl mx-auto">
+                Residents of Uttar Pradesh get an additional state-level subsidy on top of the central PM Surya Ghar amount — stackable, paid via DBT.
+              </p>
             </div>
 
-            <Card>
-              <CardContent className="p-8">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                  <div className="p-4 bg-muted rounded-lg">
-                    <div className="text-sm text-muted-foreground mb-1">Panel Type</div>
-                    <div className="font-semibold text-lg">Monocrystalline PERC / TOPCon</div>
-                  </div>
-                  <div className="p-4 bg-muted rounded-lg">
-                    <div className="text-sm text-muted-foreground mb-1">Capacity Range</div>
-                    <div className="font-semibold text-lg">550W – 590W per panel</div>
-                  </div>
-                  <div className="p-4 bg-muted rounded-lg">
-                    <div className="text-sm text-muted-foreground mb-1">Approval</div>
-                    <div className="font-semibold text-lg">ALMM-Listed (MNRE)</div>
-                  </div>
-                  <div className="p-4 bg-muted rounded-lg">
-                    <div className="text-sm text-muted-foreground mb-1">Warranty</div>
-                    <div className="font-semibold text-lg">25 Years Performance</div>
-                  </div>
-                </div>
-                <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg text-sm text-blue-900">
-                  <strong>Note:</strong> Only ALMM-listed panels installed by MNRE-empanelled vendors are eligible for subsidy. We use Waaree, Adani Solar, Tata Power Solar, and Vikram Solar — all certified.
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </section>
-
-      {/* Required Documents */}
-      <section className="py-20 bg-muted">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-12">
-              <Badge className="mb-4">Documentation</Badge>
-              <h2 className="text-3xl md:text-5xl font-bold mb-4">
-                Required Documents
-              </h2>
-            </div>
-
-            <Card>
-              <CardContent className="p-8">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {documents.map((doc, index) => (
-                    <div key={index} className="flex items-center gap-3">
-                      <FileText className="text-primary flex-shrink-0" size={20} />
-                      <span>{doc}</span>
+            <Card className="overflow-hidden border-2 border-orange-200 bg-gradient-to-br from-orange-50 via-white to-green-50">
+              <CardContent className="p-6 md:p-10">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 items-center">
+                  <div>
+                    <div className="flex items-center gap-2 mb-4">
+                      <div className="w-1 h-7 bg-orange-500"></div>
+                      <div className="w-1 h-7 bg-white border border-gray-200"></div>
+                      <div className="w-1 h-7 bg-green-600"></div>
+                      <span className="ml-2 text-xs font-bold uppercase tracking-wider text-gray-700">
+                        Govt of Uttar Pradesh
+                      </span>
                     </div>
-                  ))}
+                    <h3 className="text-2xl md:text-3xl font-bold text-gray-900 mb-3 md:mb-4 leading-tight">
+                      UPNEDA Solar Rooftop Top-up
+                    </h3>
+                    <p className="text-base md:text-lg text-gray-700 mb-3 md:mb-4 leading-relaxed">
+                      Under the UP state policy, residential rooftop solar installations receive an additional ₹30,000 subsidy disbursed by UPNEDA (Uttar Pradesh New & Renewable Energy Development Agency).
+                    </p>
+                    <p className="text-sm md:text-base text-gray-600">
+                      Eligibility, applicant profile and documentation are aligned with the central PM Surya Ghar scheme — one application form serves both.
+                    </p>
+                  </div>
+
+                  <div className="bg-white rounded-2xl shadow-lg p-6 md:p-8 border border-orange-100" data-testid="up-subsidy-card">
+                    <div className="text-sm uppercase tracking-widest text-gray-500 mb-2">Max combined benefit · UP</div>
+                    <div className="flex items-baseline gap-2 mb-1">
+                      <span className="text-4xl md:text-6xl font-bold text-orange-600">₹1,08,000</span>
+                    </div>
+                    <p className="text-sm md:text-base text-gray-600 mb-5 md:mb-6">
+                      ₹78,000 PM Surya Ghar + ₹30,000 UPNEDA · for 3 kW &amp; above
+                    </p>
+                    <div className="space-y-2 md:space-y-3 text-sm md:text-base">
+                      <div className="flex items-center gap-3">
+                        <BadgeCheck size={18} className="text-green-600 flex-shrink-0" />
+                        <span>1 kW &nbsp;→&nbsp; ₹30,000 (centre) + ₹30,000 (UPNEDA)</span>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <BadgeCheck size={18} className="text-green-600 flex-shrink-0" />
+                        <span>2 kW &nbsp;→&nbsp; ₹60,000 (centre) + ₹30,000 (UPNEDA)</span>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <BadgeCheck size={18} className="text-green-600 flex-shrink-0" />
+                        <span>3 kW+ &nbsp;→&nbsp; ₹78,000 (centre) + ₹30,000 (UPNEDA)</span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
-                <div className="mt-8 p-4 bg-accent rounded-lg">
-                  <p className="text-sm text-muted-foreground">
-                    <strong>Critical:</strong> Your bank account <strong>must be Aadhaar-seeded</strong> — this is mandatory for the DBT subsidy credit. Check with your bank if unsure.
-                  </p>
-                </div>
+                <p className="text-xs text-gray-500 mt-6 italic text-center md:text-left">
+                  Note: UPNEDA top-up is for UP residential consumers only. Other states may offer their own top-up — please consult our team for state-specific details.
+                </p>
               </CardContent>
             </Card>
           </div>
@@ -565,23 +552,23 @@ const PMSuryaGhar = () => {
       </section>
 
       {/* CTA */}
-      <section className="py-20 bg-primary text-white">
+      <section className="py-12 md:py-20 bg-primary text-white">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="text-3xl md:text-5xl font-bold mb-6">
+          <h2 className="text-2xl md:text-4xl lg:text-5xl font-bold mb-4 md:mb-6">
             Ready to Apply for ₹78,000 Subsidy?
           </h2>
-          <p className="text-xl mb-8 max-w-2xl mx-auto opacity-90">
-            We're MNRE-empanelled and handle the entire process — from portal registration to subsidy DBT credit. Zero hassle.
+          <p className="text-base md:text-xl mb-6 md:mb-8 max-w-2xl mx-auto opacity-90">
+            We are UPNEDA registered and PM Surya Ghar approved — we handle the entire process from portal registration to subsidy DBT credit. Zero hassle.
           </p>
-          <div className="flex flex-wrap justify-center gap-4">
+          <div className="flex flex-wrap justify-center gap-3 md:gap-4">
             <Link to="/contact">
-              <Button size="lg" variant="secondary" className="text-lg px-8">
+              <Button size="lg" variant="secondary" className="text-base md:text-lg px-6 md:px-8">
                 Start Your Application
-                <ArrowRight className="ml-2" size={20} />
+                <ArrowRight className="ml-2" size={18} />
               </Button>
             </Link>
             <Link to="/calculator">
-              <Button size="lg" variant="outline" className="text-lg px-8 border-white text-white hover:bg-white hover:text-primary">
+              <Button size="lg" variant="outline" className="text-base md:text-lg px-6 md:px-8 border-white text-white hover:bg-white hover:text-primary">
                 Calculate Savings
               </Button>
             </Link>

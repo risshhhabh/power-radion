@@ -1,9 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronRight, ArrowRight, ChevronLeft, ChevronRight as ChevRight, Phone, User, Mail, MapPin, Home as HomeIcon, Send } from 'lucide-react';
+import { ChevronRight, ArrowRight, ChevronLeft, ChevronRight as ChevRight, Phone, User, Mail, MapPin, Home as HomeIcon, Send, Star } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { Label } from '../components/ui/label';
+import { testimonials } from '../mock';
 import {
   Select,
   SelectContent,
@@ -56,6 +57,50 @@ const STATE_CITIES = {
 };
 
 const INDIAN_STATES = Object.keys(STATE_CITIES).sort();
+
+// Animated counter that ticks from 0 → target the first time it enters the viewport.
+const SavingsCounter = ({ target, className }) => {
+  const [value, setValue] = useState(0);
+  const ref = useRef(null);
+  const startedRef = useRef(false);
+
+  useEffect(() => {
+    const node = ref.current;
+    if (!node || startedRef.current) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !startedRef.current) {
+            startedRef.current = true;
+            const duration = 2200;
+            const start = performance.now();
+            const tick = (now) => {
+              const elapsed = now - start;
+              const progress = Math.min(elapsed / duration, 1);
+              // ease-out cubic
+              const eased = 1 - Math.pow(1 - progress, 3);
+              setValue(Math.round(eased * target));
+              if (progress < 1) requestAnimationFrame(tick);
+            };
+            requestAnimationFrame(tick);
+          }
+        });
+      },
+      { threshold: 0.3 }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [target]);
+
+  // Indian number format (lakhs, crores)
+  const formatted = value.toLocaleString('en-IN');
+
+  return (
+    <span ref={ref} className={className} data-testid="cta-savings-counter">
+      {formatted}
+    </span>
+  );
+};
 
 const PROPERTY_TYPES = [
   'Residential (House / Villa)',
@@ -353,7 +398,7 @@ const Home = () => {
   const whyPoints = [
     { num: '01', title: '1000+ rooftops energised', detail: 'A decade of installs across 14 Indian states, from Mumbai high-rises to Rajasthan farms.' },
     { num: '02', title: 'In-house engineering team', detail: 'No middlemen. Our own electrical, civil and design engineers handle every project end-to-end.' },
-    { num: '03', title: 'Tier-1 panels only', detail: 'Waaree, Adani, JinkoSolar, Vikram Solar — Bloomberg-rated Tier 1 modules, never imitation.' },
+    { num: '03', title: 'TATA Power Solar panels', detail: 'Authorised TATA Power Solar partner — Bloomberg-rated Tier 1 modules backed by the Tata legacy. Never imitation.' },
     { num: '04', title: '25-year manufacturer warranty', detail: 'Linear performance warranty on panels, 10-year product warranty on inverters, written into every contract.' },
     { num: '05', title: 'Pan-India service network', detail: 'On-ground support across 40+ cities. Average response time under 24 hours for service tickets.' },
     { num: '06', title: 'Free site survey & design', detail: 'A senior engineer visits, evaluates your roof, shadow profile and consumption — zero obligation.' },
@@ -429,7 +474,7 @@ const Home = () => {
       </section>
 
       {/* ============ SYSTEM CAROUSEL ============ */}
-      <section className="py-20 md:py-32 bg-gradient-to-b from-white to-gray-50">
+      <section className="py-12 md:py-20 lg:py-32 bg-gradient-to-b from-white to-gray-50">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16 fade-in-up">
             <span className="text-sm uppercase tracking-[0.3em] text-primary font-semibold mb-4 block">(03 Systems)</span>
@@ -513,7 +558,7 @@ const Home = () => {
       </section>
 
       {/* ============ LEAD FORM ============ */}
-      <section id="lead-form" className="py-24 md:py-32 bg-gradient-to-br from-slate-50 via-white to-blue-50 relative overflow-hidden">
+      <section id="lead-form" className="py-14 md:py-24 lg:py-32 bg-gradient-to-br from-slate-50 via-white to-blue-50 relative overflow-hidden">
         <div className="absolute -top-20 -right-20 w-96 h-96 rounded-full bg-blue-300/25 blur-3xl"></div>
         <div className="absolute -bottom-20 -left-20 w-96 h-96 rounded-full bg-emerald-300/25 blur-3xl"></div>
 
@@ -667,7 +712,7 @@ const Home = () => {
       </section>
 
       {/* ============ 8 BENEFITS - EDITORIAL ============ */}
-      <section className="benefits-editorial py-24 md:py-32 bg-[#0b1a30] text-white relative overflow-hidden">
+      <section className="benefits-editorial py-14 md:py-24 lg:py-32 bg-[#0b1a30] text-white relative overflow-hidden">
         <div className="benefits-grain"></div>
         <div className="container mx-auto px-4 relative z-10">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-20 fade-in-up">
@@ -707,8 +752,61 @@ const Home = () => {
         </div>
       </section>
 
+      {/* ============ TESTIMONIALS — REAL CUSTOMERS ============ */}
+      <section className="testimonials-section py-14 md:py-24 lg:py-32 bg-gradient-to-b from-white via-slate-50 to-white">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-10 md:mb-16">
+            <span className="text-xs uppercase tracking-[0.4em] text-primary font-semibold mb-4 block">
+              (Real customers)
+            </span>
+            <h2 className="text-3xl md:text-5xl lg:text-6xl font-light text-gray-900 leading-tight">
+              Stories from <span className="italic font-serif text-emerald-600">real rooftops</span>.
+            </h2>
+            <p className="text-base md:text-lg text-gray-600 max-w-2xl mx-auto mt-3 md:mt-4">
+              Six families and businesses across India who&apos;ve already made the switch.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6 max-w-6xl mx-auto">
+            {testimonials.map((t) => (
+              <article
+                key={t.id}
+                data-testid={`testimonial-${t.id}`}
+                className="testimonial-card relative bg-white rounded-2xl p-6 md:p-7 shadow-sm border border-gray-100 hover:shadow-xl hover:-translate-y-1 transition-all"
+              >
+                <div className="absolute -top-3 -left-2 text-6xl md:text-7xl text-emerald-100 font-serif leading-none select-none" aria-hidden>“</div>
+
+                <div className="relative">
+                  <div className="flex items-center gap-1 mb-3" aria-label={`${t.rating} out of 5`}>
+                    {Array.from({ length: t.rating || 5 }).map((_, i) => (
+                      <Star key={i} size={14} fill="#f59e0b" stroke="#f59e0b" />
+                    ))}
+                  </div>
+
+                  <p className="text-sm md:text-base text-gray-700 leading-relaxed mb-5 md:mb-6">
+                    {t.comment}
+                  </p>
+
+                  <div className="pt-4 border-t border-gray-100 flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <div className="font-semibold text-gray-900 text-sm md:text-base truncate">{t.name}</div>
+                      <div className="text-xs md:text-sm text-gray-500 truncate">{t.location}</div>
+                    </div>
+                    {t.system && (
+                      <span className="flex-shrink-0 inline-block px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[10px] md:text-xs font-semibold uppercase tracking-wider">
+                        {t.system}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ============ WHY RADION POWER - 8 POINTS ============ */}
-      <section className="why-radion py-24 md:py-32 bg-white relative overflow-hidden">
+      <section className="why-radion py-14 md:py-24 lg:py-32 bg-white relative overflow-hidden">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
             {/* Sticky heading */}
@@ -746,28 +844,119 @@ const Home = () => {
       </section>
 
       {/* ============ CTA ============ */}
-      <section className="py-32 bg-primary text-white relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-20 right-20 w-96 h-96 bg-white rounded-full blur-3xl"></div>
-          <div className="absolute bottom-20 left-20 w-96 h-96 bg-cyan-300 rounded-full blur-3xl"></div>
+      {/* ============ FINAL CTA — Editorial with 3D Solar Panel Array ============ */}
+      <section className="final-cta relative overflow-hidden bg-[#0b1a30] text-white py-16 md:py-32">
+        {/* Background grain + radial glow */}
+        <div className="cta-grain"></div>
+        <div className="cta-glow"></div>
+
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-12 items-center">
+            {/* Left: pitch */}
+            <div className="lg:col-span-7 order-2 lg:order-1">
+              <span className="text-xs uppercase tracking-[0.4em] text-cyan-300 font-semibold mb-4 block">
+                (The numbers)
+              </span>
+              <h2 className="text-4xl md:text-6xl lg:text-7xl font-light leading-[1] mb-5 md:mb-8">
+                Ready to start <span className="cta-underline">saving</span>?
+              </h2>
+
+              <div className="cta-counter-block mb-6 md:mb-10">
+                <div className="text-xs uppercase tracking-[0.3em] text-slate-400 mb-1">
+                  Estimated lifetime savings
+                </div>
+                <div className="flex items-baseline gap-1">
+                  <span className="text-3xl md:text-5xl font-light text-amber-300">₹</span>
+                  <SavingsCounter target={675000} className="text-5xl md:text-7xl font-bold text-amber-300 tracking-tight" />
+                </div>
+                <div className="text-xs md:text-sm text-slate-400 mt-1">
+                  on a typical 3 kW home over 25 years*
+                </div>
+              </div>
+
+              <p className="text-base md:text-xl mb-6 md:mb-10 max-w-xl opacity-90">
+                Get a free consultation and a custom proposal — with PM Surya Ghar subsidy paperwork done for you.
+              </p>
+
+              <div className="flex flex-wrap gap-3 md:gap-4">
+                <Link to="/calculator">
+                  <Button
+                    data-testid="cta-calculate-btn"
+                    size="lg"
+                    className="h-12 md:h-14 px-6 md:px-8 text-sm md:text-base bg-amber-300 hover:bg-amber-200 text-[#0b1a30] font-semibold rounded-full"
+                  >
+                    Run my numbers
+                    <ArrowRight className="ml-2" size={18} />
+                  </Button>
+                </Link>
+                <a href="#lead-form">
+                  <Button
+                    data-testid="cta-quote-btn"
+                    size="lg"
+                    variant="outline"
+                    className="h-12 md:h-14 px-6 md:px-8 text-sm md:text-base border-white/30 text-white hover:bg-white/10 rounded-full"
+                  >
+                    Talk to an expert
+                  </Button>
+                </a>
+              </div>
+
+              <p className="text-[10px] md:text-xs text-slate-500 mt-5 max-w-md">
+                *Indicative figure based on 2026 average tariffs and 5% annual tariff inflation. Your actual savings depend on roof, DISCOM and consumption.
+              </p>
+            </div>
+
+            {/* Right: 3D solar panel array illustration */}
+            <div className="lg:col-span-5 order-1 lg:order-2 flex justify-center">
+              <div className="cta-solar-scene" aria-hidden="true">
+                <div className="cta-sun">
+                  <div className="cta-sun-core"></div>
+                  <div className="cta-sun-ring"></div>
+                </div>
+                <div className="cta-panel-array">
+                  <div className="cta-panel"></div>
+                  <div className="cta-panel"></div>
+                  <div className="cta-panel"></div>
+                  <div className="cta-panel"></div>
+                  <div className="cta-panel"></div>
+                  <div className="cta-panel"></div>
+                </div>
+                <div className="cta-panel-pole"></div>
+                <div className="cta-panel-base"></div>
+              </div>
+            </div>
+          </div>
         </div>
-        <div className="container mx-auto px-4 text-center relative z-10">
-          <h2 className="text-5xl md:text-7xl font-light mb-8">Ready to start saving?</h2>
-          <p className="text-xl md:text-2xl mb-12 max-w-2xl mx-auto opacity-90">
-            Get a free consultation and customized solar proposal today.
-          </p>
-          <div className="flex flex-wrap justify-center gap-6">
-            <Link to="/calculator">
-              <Button data-testid="cta-calculate-btn" size="lg" variant="secondary" className="h-16 px-10 text-lg">
-                Calculate Savings
-              </Button>
-            </Link>
-            <a href="#lead-form">
-              <Button data-testid="cta-quote-btn" size="lg" variant="outline" className="h-16 px-10 text-lg border-white text-white hover:bg-white hover:text-primary">
-                Get Free Quote
-                <ArrowRight className="ml-2" size={20} />
-              </Button>
-            </a>
+
+        {/* Marquee strip */}
+        <div className="cta-marquee mt-10 md:mt-16">
+          <div className="cta-marquee-track">
+            {[
+              'Free site survey',
+              '₹78,000 PM Surya Ghar subsidy',
+              '₹30,000 UPNEDA top-up · UP',
+              '25–30 year warranty',
+              'TATA Power Solar panels',
+              'Pan-India service',
+              '24/7 monitoring app',
+              'Net metering done for you',
+            ]
+              .concat([
+                'Free site survey',
+                '₹78,000 PM Surya Ghar subsidy',
+                '₹30,000 UPNEDA top-up · UP',
+                '25–30 year warranty',
+                'TATA Power Solar panels',
+                'Pan-India service',
+                '24/7 monitoring app',
+                'Net metering done for you',
+              ])
+              .map((item, i) => (
+                <span key={i} className="cta-marquee-item">
+                  <span className="cta-marquee-dot">✦</span>
+                  {item}
+                </span>
+              ))}
           </div>
         </div>
       </section>

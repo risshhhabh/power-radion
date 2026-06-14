@@ -51,7 +51,7 @@ const Header = () => {
               </a>
             </div>
             <div className="text-xs sm:text-sm">
-              <span className="font-medium">MNRE Empanelled</span> <span className="hidden sm:inline">| PM Surya Ghar Ready</span>
+              <span className="font-medium">UPNEDA &amp; PM Surya Ghar Approved</span>
             </div>
           </div>
         </div>

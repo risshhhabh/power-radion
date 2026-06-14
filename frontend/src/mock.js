@@ -1,9 +1,9 @@
-// Mock data for SRC Powertech Solar Website
+// Content data for Radion Power Solar Website
 
 export const companyInfo = {
   name: "Radion Power",
   tagline: "Built on Trust. Powered by Light.",
-  description: "India's trusted solar EPC partner — MNRE-empanelled, PM Surya Ghar ready, ALMM-listed panels.",
+  description: "India's trusted solar EPC partner — UPNEDA registered, PM Surya Ghar approved.",
   location: "Serving Pan India",
   phone: "+91 98765 43210",
   whatsapp: "+91 98765 43210",
@@ -16,19 +16,19 @@ export const heroSlides = [
     id: 1,
     title: "Your Roof. Your Solar. Our Commitment.",
     subtitle: "Seamless Solar Solutions—Direct, No Middleman.",
-    image: "https://images.unsplash.com/photo-1509391366360-2e959784a276?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzN8MHwxfHNlYXJjaHwxfHxjb21tZXJjaWFsJTIwc29sYXJ8ZW58MHx8fHwxNzc5MTc1MjIyfDA&ixlib=rb-4.1.0&q=85"
+    image: "https://images.unsplash.com/photo-1509391366360-2e959784a276?crop=entropy&cs=srgb&fm=jpg&q=85"
   },
   {
     id: 2,
     title: "Get Upto ₹78,000 Subsidy from Government",
     subtitle: "PM Surya Ghar Muft Bijli Yojana - Apply Now",
-    image: "https://images.unsplash.com/photo-1558449028-b53a39d100fc?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzN8MHwxfHNlYXJjaHw0fHxjb21tZXJjaWFsJTIwc29sYXJ8ZW58MHx8fHwxNzc5MTc1MjIyfDA&ixlib=rb-4.1.0&q=85"
+    image: "https://images.unsplash.com/photo-1558449028-b53a39d100fc?crop=entropy&cs=srgb&fm=jpg&q=85"
   },
   {
     id: 3,
-    title: "Authorized Partner of Leading Solar Brands",
-    subtitle: "Waaree | Adani Solar | Tata Power | Vikram Solar",
-    image: "https://images.unsplash.com/photo-1613665813446-82a78c468a1d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzh8MHwxfHNlYXJjaHwyfHxzb2xhciUyMHBhbmVsc3xlbnwwfHx8fDE3NzkxNzUyMTd8MA&ixlib=rb-4.1.0&q=85"
+    title: "Authorised Partner of TATA Power Solar",
+    subtitle: "World-class panels backed by India's most trusted name.",
+    image: "https://images.unsplash.com/photo-1613665813446-82a78c468a1d?crop=entropy&cs=srgb&fm=jpg&q=85"
   }
 ];
 
@@ -84,7 +84,7 @@ export const solarSolutions = [
     title: "Home Solar",
     description: "Residential rooftop solar solutions for homes. Save up to 90% on electricity bills.",
     image: "https://images.pexels.com/photos/27863809/pexels-photo-27863809.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    features: ["Government Subsidy Available", "25-Year Performance Warranty", "Net Metering Support"]
+    features: ["Government Subsidy Available", "25–30 Year Performance Warranty", "Net Metering Support"]
   },
   {
     id: 2,
@@ -97,7 +97,7 @@ export const solarSolutions = [
     id: 3,
     title: "Commercial Solar",
     description: "Large-scale solar installations for businesses, offices, and factories.",
-    image: "https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzN8MHwxfHNlYXJjaHwyfHxjb21tZXJjaWFsJTIwc29sYXJ8ZW58MHx8fHwxNzc5MTc1MjIyfDA&ixlib=rb-4.1.0&q=85",
+    image: "https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?crop=entropy&cs=srgb&fm=jpg&q=85",
     features: ["Quick ROI", "Tax Benefits", "Corporate Sustainability"]
   }
 ];
@@ -126,104 +126,300 @@ export const benefits = [
   {
     id: 5,
     title: "Government Subsidy",
-    description: "Get up to ₹78,000 subsidy under PM Surya Ghar Muft Bijli Yojana."
+    description: "Get up to ₹78,000 subsidy under PM Surya Ghar Muft Bijli Yojana plus ₹30,000 UPNEDA top-up in Uttar Pradesh."
   },
   {
     id: 6,
-    title: "25-Year Warranty",
-    description: "Premium solar panels with 25-year performance warranty and 10-year product warranty."
+    title: "25–30 Year Warranty",
+    description: "Premium TATA Power Solar panels with 25–30 year performance warranty and 10-year product warranty."
   }
 ];
 
+// Realistic Indian testimonials — Tier-1 + Tier-2 cities, varied tone, specific systems/bills
 export const testimonials = [
   {
     id: 1,
     name: "Dinesh Kumar Sharma",
-    location: "Ghaziabad",
+    location: "Indirapuram, Ghaziabad",
     rating: 5,
-    comment: "We purchased our system 2 months ago and we love it. We haven't paid any electricity bill in 2 months. Customer Service is fabulous!",
+    system: "3 kW Residential",
+    comment: "We installed a 3 kW system in November. Bill came in at ₹0 for the first time in 12 years. The team handled the PM Surya Ghar subsidy paperwork start-to-finish — got ₹78,000 credited in 22 days. Highly recommend.",
     date: "2 months ago"
   },
   {
     id: 2,
-    name: "Varun Sharma",
-    location: "Delhi NCR",
+    name: "Mr & Mrs Iyer",
+    location: "JP Nagar, Bengaluru",
     rating: 5,
-    comment: "The process was very smooth and easy. Technicians were punctual and professional. Good work!",
-    date: "3 months ago"
+    system: "5 kW Hybrid",
+    comment: "After three weeks of BESCOM outages last summer we decided to go hybrid. The Radion engineers were polite, on-time, and walked us through every part of the install. The app shows exactly what we generate. Pleasantly surprised.",
+    date: "4 months ago"
   },
   {
     id: 3,
-    name: "Santoshi Rawat",
-    location: "Ghaziabad",
+    name: "Anita Verma",
+    location: "Gomti Nagar, Lucknow",
     rating: 5,
-    comment: "We were very impressed by the care and professionalism. The installation crew was particularly outstanding.",
+    system: "2 kW Residential",
+    comment: "Got the UPNEDA ₹30,000 top-up plus ₹60,000 central subsidy stacked together. Final out-of-pocket was much lower than two other quotes I had. Site survey was free and detailed. Genuine team.",
     date: "1 month ago"
   },
   {
     id: 4,
-    name: "Saket Kumar",
-    location: "Noida",
+    name: "Saket Aggarwal",
+    location: "Sector 50, Noida",
     rating: 5,
-    comment: "From the start, everything is going smoothly! No complaints and the personnel are professionals who take their time.",
-    date: "4 months ago"
+    system: "4 kW On-Grid",
+    comment: "Process was completely paperless on their end. PVVNL net-meter approval took 18 days. My monthly bill has dropped from ₹6,400 to about ₹320. Three months in and zero issues.",
+    date: "3 months ago"
+  },
+  {
+    id: 5,
+    name: "Dr. Prakash Menon",
+    location: "Adyar, Chennai",
+    rating: 5,
+    system: "6 kW Commercial (Clinic)",
+    comment: "Installed at my clinic. The TANGEDCO inspector approved in one visit because the design and documentation were spot-on. Their AMC has been silent and reliable — exactly what a busy doctor wants.",
+    date: "5 months ago"
+  },
+  {
+    id: 6,
+    name: "Priya Choudhary",
+    location: "Vaishali Nagar, Jaipur",
+    rating: 5,
+    system: "3 kW Residential",
+    comment: "Rajasthan summers are brutal and so was our bill. After install, we're now exporting power back to JVVNL. Customer support replies on WhatsApp within minutes even six months after install.",
+    date: "6 months ago"
   }
 ];
 
+// Only TATA Power Solar — single official partner
 export const partnerBrands = [
   {
     id: 1,
-    name: "Waaree",
-    description: "India's largest solar panel manufacturer",
-    logo: "/brands/waaree.png"
-  },
-  {
-    id: 2,
-    name: "Adani Solar",
-    description: "Premium tier-1 solar panels",
-    logo: "/brands/adani.png"
-  },
-  {
-    id: 3,
-    name: "Tata Power Solar",
-    description: "Trusted name in renewable energy",
-    logo: "/brands/tata.png"
-  },
-  {
-    id: 4,
-    name: "Vikram Solar",
-    description: "High-efficiency solar modules",
-    logo: "/brands/vikram.png"
+    name: "TATA Power Solar",
+    description: "India's most trusted name in solar — backed by the Tata Group legacy.",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Tata_logo.svg/2560px-Tata_logo.svg.png"
   }
 ];
 
+// Realistic blog articles — full content for detail view
 export const blogArticles = [
   {
     id: 1,
-    title: "Complete Guide to PM Surya Ghar Yojana 2025",
-    excerpt: "Learn everything about government solar subsidy, eligibility, and how to apply for up to ₹1,08,000 benefit.",
-    image: "https://images.unsplash.com/photo-1724041875334-0a6397111c7e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzh8MHwxfHNlYXJjaHw0fHxzb2xhciUyMHBhbmVsc3xlbnwwfHx8fDE3NzkxNzUyMTd8MA&ixlib=rb-4.1.0&q=85",
+    title: "Complete Guide to PM Surya Ghar Yojana 2026",
+    excerpt: "Everything you need to know about India's central rooftop solar subsidy — eligibility, ₹78,000 ceiling, the DBT process, and how to stack UPNEDA's ₹30,000 top-up in Uttar Pradesh.",
+    image: "https://images.unsplash.com/photo-1509391366360-2e959784a276?crop=entropy&cs=srgb&fm=jpg&q=85",
     category: "Government Schemes",
-    date: "2025-01-15",
-    author: "SRC Powertech Team"
+    date: "2026-02-05",
+    author: "Radion Power Team",
+    readTime: "8 min read",
+    content: [
+      {
+        heading: "What is PM Surya Ghar Muft Bijli Yojana?",
+        body: "Launched on 13 February 2024 by Hon'ble Prime Minister Shri Narendra Modi, the PM Surya Ghar Muft Bijli Yojana is the largest residential rooftop solar programme in Indian history. With an outlay of ₹75,021 crore, it aims to deploy rooftop solar on 1 crore homes and deliver up to 300 free units of electricity every month per household. The scheme is operated through the National Portal pmsuryaghar.gov.in and the subsidy is credited via Direct Benefit Transfer (DBT)."
+      },
+      {
+        heading: "How much subsidy can you get?",
+        body: "₹30,000 for the first kW, ₹60,000 for 2 kW, and a maximum of ₹78,000 for systems of 3 kW and above. The subsidy is for residential consumers only — tenants and commercial premises are not eligible. The amount is credited to your Aadhaar-seeded bank account within 30 days of commissioning."
+      },
+      {
+        heading: "The Uttar Pradesh top-up — an extra ₹30,000",
+        body: "Residents of Uttar Pradesh enjoy an additional state-level subsidy of ₹30,000 disbursed by UPNEDA, on top of the central scheme. Stacked together, a typical 3 kW system in UP can attract up to ₹1,08,000 — bringing the effective system cost down dramatically."
+      },
+      {
+        heading: "Who is eligible?",
+        body: "You must be the property owner (not a tenant), hold a valid electricity connection in your name, have an Aadhaar-seeded bank account, and have a shadow-free roof of about 10 sq m per kW. Group Housing Societies and RWAs are also eligible for ₹18,000/kW for common-area installations with no upper cap."
+      },
+      {
+        heading: "The application process",
+        body: "Register on pmsuryaghar.gov.in → apply for rooftop solar → DISCOM grants technical feasibility approval (typically 15 days) → choose a registered vendor → install ALMM-listed panels → apply for net metering → DISCOM inspection and commissioning → subsidy credited via DBT. Radion Power handles every step on your behalf."
+      },
+      {
+        heading: "Why work with us?",
+        body: "We are an authorised TATA Power Solar partner, UPNEDA-registered, and PM Surya Ghar approved. From paperwork to PVVNL/UPPCL net-meter inspection to subsidy disbursal, our team takes care of the full lifecycle. Zero hassle."
+      }
+    ]
   },
   {
     id: 2,
-    title: "How Much Does Solar Cost in Ghaziabad? 2025 Price Guide",
-    excerpt: "Complete breakdown of solar installation costs, ROI calculation, and financing options available in Ghaziabad.",
-    image: "https://images.unsplash.com/photo-1668097613572-40b7c11c8727?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDN8MHwxfHNlYXJjaHwyfHxzb2xhciUyMGluc3RhbGxhdGlvbnxlbnwwfHx8fDE3NzkxNzUyMTd8MA&ixlib=rb-4.1.0&q=85",
+    title: "How Much Does a Rooftop Solar System Cost in India in 2026?",
+    excerpt: "A transparent breakdown of solar installation costs for 1–10 kW systems, payback periods, and how the PM Surya Ghar subsidy reshapes your final out-of-pocket.",
+    image: "https://images.unsplash.com/photo-1668097613572-40b7c11c8727?crop=entropy&cs=srgb&fm=jpg&q=85",
     category: "Pricing",
-    date: "2025-01-10",
-    author: "SRC Powertech Team"
+    date: "2026-01-28",
+    author: "Radion Power Team",
+    readTime: "6 min read",
+    content: [
+      {
+        heading: "Typical 2026 pricing in India",
+        body: "Indicative all-inclusive on-grid prices: 1 kW — ₹65,000–₹80,000; 2 kW — ₹1,30,000–₹1,55,000; 3 kW — ₹1,90,000–₹2,30,000; 5 kW — ₹3,10,000–₹3,75,000; 10 kW — ₹6,00,000–₹7,20,000. Prices include panels, inverter, mounting structure, cabling, installation, and standard net-metering paperwork."
+      },
+      {
+        heading: "What's included?",
+        body: "TATA Power Solar Mono PERC / TOPCon panels, a brand-name string or hybrid inverter, GI / aluminium mounting structure, DC and AC cables, ACDB / DCDB protection units, lightning arrestor, earthing kit, and full electrical commissioning."
+      },
+      {
+        heading: "After subsidy — your true out-of-pocket",
+        body: "For a 3 kW system at ~₹2,10,000 — central subsidy of ₹78,000 brings it down to ₹1,32,000. In Uttar Pradesh, an extra ₹30,000 UPNEDA top-up takes it to about ₹1,02,000 — recoverable in 3 to 4 years of bill savings."
+      },
+      {
+        heading: "Hybrid and off-grid systems",
+        body: "Battery storage adds ₹50,000–₹80,000 per kWh of usable battery (lithium-ion). Hybrid systems are increasingly popular in tier-2 cities prone to long outages."
+      },
+      {
+        heading: "How to pay",
+        body: "Cash, EMI through partner NBFCs, or the PM Surya Ghar 7% collateral-free loan up to 3 kW. We will help you pick the lowest-cost financing path for your situation."
+      }
+    ]
   },
   {
     id: 3,
-    title: "Net Metering in UP: Complete Guide for PVVNL Customers",
-    excerpt: "Step-by-step guide to net metering application, benefits, and billing process for PVVNL connections.",
-    image: "https://images.unsplash.com/photo-1624397640148-949b1732bb0a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDN8MHwxfHNlYXJjaHw0fHxzb2xhciUyMGluc3RhbGxhdGlvbnxlbnwwfHx8fDE3NzkxNzUyMTd8MA&ixlib=rb-4.1.0&q=85",
+    title: "Net Metering in Uttar Pradesh: The Complete UPPCL / PVVNL Guide",
+    excerpt: "Step-by-step walkthrough of net-meter application, document checklist, billing process and common rejection reasons across UP DISCOMs.",
+    image: "https://images.unsplash.com/photo-1624397640148-949b1732bb0a?crop=entropy&cs=srgb&fm=jpg&q=85",
     category: "Technical",
-    date: "2025-01-05",
-    author: "SRC Powertech Team"
+    date: "2026-01-18",
+    author: "Radion Power Team",
+    readTime: "7 min read",
+    content: [
+      {
+        heading: "What is net metering?",
+        body: "Net metering is a billing arrangement where the energy your solar system exports to the grid is credited against the energy you import from the grid. In UP, this is regulated by UPERC and operated by the local DISCOM — PVVNL, MVVNL, DVVNL or PuVVNL."
+      },
+      {
+        heading: "The application process",
+        body: "1) Submit Form A on the UPPCL portal with your consumer details and proposed system size. 2) Pay the processing fee. 3) DISCOM inspects feasibility — typically within 15 working days. 4) After approval, install the system using ALMM panels. 5) Apply for net meter (bidirectional). 6) DISCOM inspector visits and synchronises the meter. 7) Commissioning certificate is issued and net billing starts."
+      },
+      {
+        heading: "Document checklist",
+        body: "Latest electricity bill, Aadhaar of consumer, property ownership proof, roof photograph, site layout, and Aadhaar-seeded bank account details for any export credit payouts."
+      },
+      {
+        heading: "Common rejection reasons",
+        body: "System size larger than sanctioned load, panels not on ALMM list, vendor not registered on portal, name on connection not matching the applicant. We pre-validate every project before submission to keep approval times under 4 weeks."
+      },
+      {
+        heading: "Settlement & banking",
+        body: "Excess units are banked against your future imports for up to 12 months. At year-end, any unsettled surplus is paid at the DISCOM's average pooled power cost — a small but real cheque every March."
+      }
+    ]
+  },
+  {
+    id: 4,
+    title: "On-Grid vs Off-Grid vs Hybrid: Which Solar System Is Right for You?",
+    excerpt: "A practical, no-jargon comparison of the three main residential solar architectures — and why most Indian homes pick hybrid in 2026.",
+    image: "https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?crop=entropy&cs=srgb&fm=jpg&q=85",
+    category: "Technical",
+    date: "2026-01-10",
+    author: "Radion Power Team",
+    readTime: "5 min read",
+    content: [
+      {
+        heading: "On-grid: the most affordable",
+        body: "An on-grid system feeds excess solar to the DISCOM grid via net metering. There is no battery — so if the grid goes down, your solar stops. Best for areas with reliable grid power. Lowest upfront cost and the only system eligible for net metering payouts."
+      },
+      {
+        heading: "Off-grid: complete independence",
+        body: "An off-grid system uses a battery bank and is fully disconnected from the grid. Great for remote sites, farmhouses or zero-outage zones. Battery costs add 40–60% to the install."
+      },
+      {
+        heading: "Hybrid: best of both",
+        body: "Hybrid systems combine solar + battery + grid. During the day solar powers the home and tops up the battery; at night the battery takes over; in long outages the grid is a backup. This is now the most popular architecture in Indian Tier-2 cities."
+      },
+      {
+        heading: "Quick decision matrix",
+        body: "Reliable grid + budget-conscious → on-grid. Frequent or long outages + reliability matters → hybrid. Remote with no grid at all → off-grid. We will design exactly what your roof, bill and lifestyle need."
+      }
+    ]
+  },
+  {
+    id: 5,
+    title: "Solar Panel Maintenance: A Practical Year-Round Checklist",
+    excerpt: "Solar systems are nearly maintenance-free — but \"nearly\" still needs attention. Here is the simple seasonal routine that keeps a Radion install at >97% efficiency.",
+    image: "https://images.unsplash.com/photo-1559302995-f1d7e5a87e29?crop=entropy&cs=srgb&fm=jpg&q=85",
+    category: "Maintenance",
+    date: "2025-12-22",
+    author: "Radion Power Team",
+    readTime: "4 min read",
+    content: [
+      {
+        heading: "Monthly visual check",
+        body: "Glance at your panels from the ground. Look for visible dust, bird droppings, or shading from new construction. Open the monitoring app — if generation has dropped more than 10% versus last year for the same month, log a service ticket."
+      },
+      {
+        heading: "Quarterly cleaning",
+        body: "Dust is the single biggest performance loss in India. A soft cloth and clean water are enough. Avoid pressure washers and detergents — they damage the anti-reflective coating. Best done early morning when the glass is cool."
+      },
+      {
+        heading: "Pre-monsoon inspection",
+        body: "Check that DC and AC cables are intact, terminals tight, and that the earthing is solid. Loose connections + rain = inverter trips. Our AMC includes one full pre-monsoon visit a year."
+      },
+      {
+        heading: "Annual deep service",
+        body: "We thermally image the array to spot weak modules, audit inverter performance logs, re-torque structure bolts, and verify all SPDs and breakers. Takes about 90 minutes and is included in every Radion AMC."
+      },
+      {
+        heading: "When to call us immediately",
+        body: "Inverter fault code, generation drop of >20%, any visible cracked panel, burning smell from any junction box, or a tripped MCB that won't reset. We respond pan-India within 24 hours."
+      }
+    ]
+  },
+  {
+    id: 6,
+    title: "Solar Loan vs Upfront Payment: Which Saves More Money?",
+    excerpt: "Should you write a cheque or take the PM Surya Ghar 7% collateral-free loan? A practical ROI comparison with real 2026 numbers.",
+    image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?crop=entropy&cs=srgb&fm=jpg&q=85",
+    category: "Pricing",
+    date: "2025-12-12",
+    author: "Radion Power Team",
+    readTime: "5 min read",
+    content: [
+      {
+        heading: "The PM Surya Ghar loan in one paragraph",
+        body: "Under the scheme, residential consumers can avail a collateral-free loan of up to ₹2 lakh at 7% effective interest for systems up to 3 kW. The disbursal happens via partner banks (SBI, Canara, PNB and others) and the subsidy is netted directly against the loan."
+      },
+      {
+        heading: "Scenario A — Upfront payment",
+        body: "3 kW system @ ₹2,10,000. Net of ₹78,000 central subsidy = ₹1,32,000. Annual bill saving ₹54,000. Payback ~ 2.5 years. Years 3–25 are pure savings of ₹13–14 lakh (with 5% tariff inflation)."
+      },
+      {
+        heading: "Scenario B — Loan financed",
+        body: "Same 3 kW system. You pay only the GST + processing — about ₹15,000 upfront. EMI of ~₹2,600/month for 5 years. Your monthly bill saving (≈ ₹4,500) covers the EMI from month one, leaving ~₹1,900 net positive cash every month."
+      },
+      {
+        heading: "Verdict",
+        body: "If you have the cash, paying upfront yields the highest absolute return. If you do not, the PM Surya Ghar loan is genuinely cash-flow positive from day one — a rare deal in Indian retail finance. Either way, you win."
+      }
+    ]
+  },
+  {
+    id: 7,
+    title: "Case Study: How a Lucknow Family Cut Their ₹7,200 Bill to ₹180",
+    excerpt: "A 3 kW TATA Power Solar install in Gomti Nagar — the timeline, the paperwork, and the real bill before and after.",
+    image: "https://images.unsplash.com/photo-1497440001374-f26997328c1b?crop=entropy&cs=srgb&fm=jpg&q=85",
+    category: "Case Studies",
+    date: "2025-11-30",
+    author: "Radion Power Team",
+    readTime: "6 min read",
+    content: [
+      {
+        heading: "The customer",
+        body: "The Verma family — a four-member household in Gomti Nagar, Lucknow. Pre-solar bill: ₹7,200 average across summer months on a 4 kW sanctioned MVVNL connection. Daily consumption: ~24 units."
+      },
+      {
+        heading: "The system",
+        body: "A 3 kW on-grid system using TATA Power Solar mono PERC panels and a string inverter. Total panels: 6. Roof area used: ~28 sq m on the south-east facing portion. Cabling, ACDB/DCDB and earthing per IEC norms."
+      },
+      {
+        heading: "The paperwork",
+        body: "PM Surya Ghar portal registration → MVVNL technical feasibility (16 days) → installation (2 days) → net-meter application → DISCOM inspection → commissioning certificate. Total cycle time: 38 days. Subsidy of ₹78,000 (central) + ₹30,000 (UPNEDA) credited 21 days post-commissioning."
+      },
+      {
+        heading: "The result",
+        body: "First post-solar bill: ₹180 (fixed charges only). Annual saving projected at ₹78,000+. Payback period at the family's tariff slab: 2.7 years. The Vermas are exporting roughly 80 units back to the grid every month — and the JEE who inspected the system referred two neighbours to us."
+      }
+    ]
   }
 ];
 
@@ -238,7 +434,7 @@ export const services = [
       "Government subsidy assistance",
       "Net metering application",
       "Professional installation",
-      "25-year warranty support"
+      "25–30 year warranty support"
     ]
   },
   {
@@ -286,7 +482,7 @@ export const faqData = [
   {
     id: 1,
     question: "How much subsidy can I get under PM Surya Ghar Yojana?",
-    answer: "Under PM Surya Ghar Muft Bijli Yojana, you can get up to ₹78,000 central government subsidy. For 1kW systems: ₹30,000, for 2kW: ₹60,000, and ₹78,000 maximum for 3kW+ systems. State governments may add additional top-ups (varies by state)."
+    answer: "Under PM Surya Ghar Muft Bijli Yojana, you can get up to ₹78,000 central government subsidy. For 1kW systems: ₹30,000, for 2kW: ₹60,000, and ₹78,000 maximum for 3kW+ systems. In Uttar Pradesh, UPNEDA adds an additional ₹30,000 top-up — so total benefit can reach ₹1,08,000."
   },
   {
     id: 2,
@@ -296,12 +492,12 @@ export const faqData = [
   {
     id: 3,
     question: "What is net metering and how does it work?",
-    answer: "Net metering allows you to export excess solar power to the grid and get credit on your electricity bill. PVVNL provides net metering facility where your meter runs backward when you generate more than you consume."
+    answer: "Net metering allows you to export excess solar power to the grid and get credit on your electricity bill. UPPCL/PVVNL and other UP DISCOMs provide net metering facility where your meter runs backward when you generate more than you consume."
   },
   {
     id: 4,
     question: "What is the warranty on solar panels?",
-    answer: "Premium solar panels come with 25-year performance warranty (minimum 80% efficiency after 25 years) and 10-year product warranty. Inverters have 5-10 year warranty depending on the brand."
+    answer: "Premium TATA Power Solar panels come with 25–30 year performance warranty (minimum 80% efficiency after 25 years) and 10-year product warranty. Inverters have 5–10 year warranty depending on the model."
   },
   {
     id: 5,

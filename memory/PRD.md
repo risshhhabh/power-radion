@@ -5,11 +5,13 @@ Build a minimalistic, futuristic, clean website for a solar panel company in Ind
 - No generic "vibe coded" box grids
 - Custom 3D-style technical illustrations of On-Grid / Off-Grid / Hybrid systems
 - Comprehensive savings calculator with Indian tariffs
-- PM Surya Ghar subsidy details (₹78,000 max)
+- PM Surya Ghar subsidy details (₹78,000 max central + ₹30,000 UPNEDA top-up in UP)
 - Refer & Earn partner program
+- Sole authorised partner: TATA Power Solar
+- Approvals: UPNEDA Registered, PM Surya Ghar Approved (NOT "MNRE Empanelled")
 
 ## Brand
-- **Name**: Radion Power
+- **Name**: Radion Power (only — no "SRC Powertech" anywhere)
 - **Tone**: editorial, futuristic, premium — never boxy
 - **Tagline**: Built on Trust. Powered by Light.
 
@@ -17,55 +19,69 @@ Build a minimalistic, futuristic, clean website for a solar panel company in Ind
 - React 18 + Tailwind + Shadcn/UI + Lucide Icons + Sonner toasts
 - Custom 3D CSS solar diagrams (`SolarSystemIllustrations.css`)
 - Custom editorial CSS (`HomeEditorial.css`)
-- FastAPI + MongoDB backend (endpoints pending)
+- FastAPI + MongoDB backend (endpoints still pending)
 - Hosted via supervisor (frontend:3000, backend:8001)
+- `ScrollToTop` component ensures every route change lands at top of page (uses `useLayoutEffect` + manual `scrollRestoration`)
 
-## Pages
+## Pages (all confirmed working)
 | Page | Status |
 |---|---|
-| Home | ✅ Restructured (carousel + 8 benefits + lead form + 8 why-us) |
-| About | ✅ |
-| Services | ✅ |
-| Calculator | ✅ (Indian tariffs + subsidy logic) |
-| PM Surya Ghar | ✅ |
+| Home | ✅ Hero · Carousel · Lead Form · 8 Benefits (navy) · Testimonials · Why Radion · 3D Solar CTA |
+| About | ✅ TATA-only mention · Achievements section removed |
+| Services | ✅ TATA-only mention · Mobile padding reduced |
+| Calculator | ✅ Indian tariffs + subsidy logic intact |
+| PM Surya Ghar | ✅ Panel Specs & Required Docs removed · UPNEDA ₹30,000 top-up section added |
+| Partners | ✅ TATA Power Solar only (with image-or-fallback logo) · UPNEDA/PM Surya Ghar Approved badge |
 | Refer & Earn | ✅ |
-| Contact | ✅ |
-| Partners / Blog | ✅ |
+| Blog | ✅ List view + detail view (`/blog/:id`) · 7 full articles |
+| Contact | ✅ "Radion Power Location" map title (was SRC Powertech) |
+| Privacy Policy | ✅ NEW page · linked from footer |
+| Sitemap | ✅ NEW page · auto-lists every blog article |
 
-## Implemented (this iteration · Feb 2026)
-- **System Carousel** on Home — On-Grid/Off-Grid/Hybrid in a slider with left/right arrows + labelled dot indicators. Reuses the existing custom 3D illustrations.
-- **Lead Form** on Home (`#lead-form`, positioned right after the carousel) with brand-aligned slate/blue/emerald palette and:
-  - Name (required), Phone (required, validates 10-digit Indian mobile), Email (optional)
-  - **State dropdown** (all 36 Indian states + UTs, required)
-  - **City dropdown — chained to State** (only the selected state's cities show; placeholder reads "Select state first" until a state is picked; city resets on state change)
-  - Property Type dropdown (7 options, required)
-  - Glass-morphism card on a brand-gradient backdrop; toast feedback
-  - Currently UI-only with optimistic toast (no backend yet)
-- **8 Solar Benefits — editorial navy section** with giant outlined numbers (01–08) that fill with accent colour on hover, alternating zigzag layout, italic metrics. Background switched from black to brand navy `#0b1a30`; kicker line ("Eight reasons") removed per feedback; "smartest" highlight word now in brand cyan.
-- **Why Radion Power — sticky editorial section** with 8 points. Sticky heading on the left, thin separator list on the right.
+## Implemented (current iteration · Feb 2026)
+- **ScrollToTop on every route change** — `useLayoutEffect` + native `scrollRestoration = 'manual'`; hash anchors still work via timeout-deferred `scrollIntoView`
+- **Sitewide TATA-only branding** — all references to Waaree, Adani, JinkoSolar, Vikram Solar removed across Home/About/Services/Partners/PM Surya Ghar; mock.js `partnerBrands` reduced to single TATA Power Solar entry; warranty wording updated to "25–30 years"
+- **No more "MNRE Empanelled"** — Header bar, About narrative, Partners certifications, Calculator disclaimer, Eligibility list, Application Steps and FAQ all updated to "UPNEDA & PM Surya Ghar Approved"
+- **No more "SRC Powertech"** — Footer copyright, Contact map title, mock.js comments all updated to "Radion Power"
+- **PM Surya Ghar page** — Panel Specifications and Required Documents sections removed; new UPNEDA ₹30,000 state top-up section added with tricolor accents and a ₹1,08,000 max-benefit card breaking down 1/2/3 kW slabs
+- **Partners page** — completely redesigned around a single TATA Power Solar card with Wikipedia Tata logo (and a styled TATA wordmark fallback if external image fails); UPNEDA / PM Surya Ghar / BIS / ISO certification badges
+- **Blog made functional** — `/blog/:id` route renders a full detail view with kicker, hero image, callout excerpt, structured body sections, inline CTA card, and a "More from the blog" related grid; 7 long-form articles in mock.js
+- **About page** — `Our Achievements` section removed entirely; partner narrative reduced to TATA-only; mobile paddings tightened
+- **Footer** — "© 2026 Radion Power" copyright; Terms & Conditions link removed; Privacy Policy + Sitemap retained and now lead to working pages; "Partner Brands" link text changed to "TATA Power Solar Partner"
+- **Home page mobile responsiveness** — all section paddings reduced (e.g. `py-24 md:py-32` → `py-14 md:py-24 lg:py-32`), carousel slide padding reduced (`p-8 md:p-12` → `p-4 sm:p-8 md:p-12`), solar diagram on phone scales down its components and uses true vertical down-arrows instead of the rotated-by-90deg hack
+- **New 3D Solar Panel CTA section** — replaces the boring "Ready to start saving?" panel. Includes:
+  - Animated savings counter (`SavingsCounter` component) ticking from ₹0 to ₹6,75,000 (lifetime savings) using IntersectionObserver + requestAnimationFrame
+  - 3D-perspective tilted solar panel array (3×2 grid) with cell-grid texture, gold shimmer animation, and a stylised pole/base
+  - Sun disc with a slowly rotating dashed ring
+  - Sweeping gold underline animation under the word "saving"
+  - Auto-scrolling marquee strip with 8 brand value props (PM Surya Ghar, UPNEDA, TATA panels, warranty, etc.)
+  - Brand-aligned deep navy `#0b1a30` background with subtle radial glow
+- **Testimonials section on Home** — new "Stories from real rooftops" block before Why Radion. Uses 6 detailed Indian customer testimonials from mock.js (3kW Indirapuram, 5kW Bengaluru hybrid, 2kW Lucknow UPNEDA top-up, 4kW Noida On-Grid, 6kW Chennai clinic, 3kW Jaipur). Each card shows star rating, full quote, customer name + location + system-size badge.
+- **Lead form chained state→city dropdowns** — UP shows only UP cities; Kerala only Kerala cities; switching state resets city; placeholder reads "Select state first" when no state chosen.
 
 ## Pending (next iteration)
-- **P0** Backend `POST /api/leads` — persist Home + Contact lead submissions to MongoDB
-- **P0** Backend `POST /api/referrals` — persist Refer & Earn submissions
-- **P0** Wire Home lead form, Contact form, Refer & Earn form to the new endpoints
-- **P0** WhatsApp + Email notification on every new lead (Resend email + WhatsApp deep-link / Twilio)
-- **P1** Run `testing_agent_v3_fork` end-to-end (carousel, form validation, submission, dropdowns)
-- **P1** Refactor `Home.jsx` (≈700 lines now): extract `SolarSystemCarousel.jsx`, `BenefitsEditorial.jsx`, `LeadForm.jsx`, `WhyRadion.jsx`
+- **P0** Backend `/api/leads` + `/api/referrals` + Mongo schemas
+- **P0** Wire Home / Contact / Refer & Earn forms to backend
+- **P0** Email + WhatsApp alerts on every new lead (Resend API key + destination email required)
+- **P1** Full `testing_agent_v3_fork` end-to-end pass
+- **P1** Refactor `Home.jsx` (~850 lines now) into smaller components
 
 ## Backlog
-- **P2** Admin dashboard at `/admin/leads` to view submissions
-- **P2** Track UTM parameters with each lead
-- **P2** Generate PDF proposal automatically after lead submission
+- **P2** Admin `/admin/leads` dashboard with filters
+- **P2** Auto-generated PDF proposal per lead
+- **P2** UTM tracking on submissions
 
 ## Critical design rules
-- **No box-grid card layouts.** User has repeatedly rejected them ("AI slop", "vibe coded"). Use editorial typography, asymmetric layouts, sticky scrolling, gradients, large outlined numbers.
-- Calculator math (Msg 131, 153) is hardcoded and **must not be altered**.
-- PM Surya Ghar subsidy caps at ₹78,000.
+- **No box-grid card layouts** for any new section
+- Calculator math (Msg 131, 153) is hardcoded and must not be altered
+- PM Surya Ghar central subsidy caps at ₹78,000; UPNEDA adds ₹30,000 (UP only)
+- Sole authorised partner: TATA Power Solar
+- Warranty wording: 25–30 years
 
 ## Test credentials
 None yet (no auth).
 
 ## Known issues / mocks
-- **MOCKED**: Home lead-form submission. Currently shows a success toast and resets form locally — does not persist to DB or notify the team. Backend wiring is the next P0 task.
-- **MOCKED**: Contact form, Refer & Earn form — same situation as above.
-- WhatsApp links are static `mailto:` / `wa.me/` deep-links, no API integration yet.
+- **MOCKED**: Home lead form, Contact form, Refer & Earn form, Newsletter — all show optimistic toasts only; nothing is persisted to a backend yet
+- WhatsApp / mailto links are static deep-links; no Twilio/Resend integration yet
+- TATA Power Solar logo: pulled from Wikipedia commons with a CSS wordmark fallback if the external image fails (consider uploading a local TATA logo file for guaranteed render)

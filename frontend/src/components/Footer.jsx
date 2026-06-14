@@ -17,11 +17,11 @@ const Footer = () => {
   ];
 
   const serviceLinks = [
-    { name: 'Residential Solar', path: '/services#residential' },
-    { name: 'Commercial Solar', path: '/services#commercial' },
-    { name: 'Industrial Solar', path: '/services#industrial' },
-    { name: 'Annual Maintenance', path: '/services#amc' },
-    { name: 'Partner Brands', path: '/partners' }
+    { name: 'Residential Solar', path: '/services#residential-solar-installation' },
+    { name: 'Commercial Solar', path: '/services#commercial-solar-solutions' },
+    { name: 'Industrial Solar', path: '/services#industrial-solar-projects' },
+    { name: 'Annual Maintenance', path: '/services#annual-maintenance-contract' },
+    { name: 'TATA Power Solar Partner', path: '/partners' }
   ];
 
   return (
@@ -146,14 +146,11 @@ const Footer = () => {
         <div className="container mx-auto px-4 py-6">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-sm text-gray-400">
-              © {currentYear} SRC Powertech. All rights reserved.
+              © {currentYear} Radion Power. All rights reserved.
             </p>
             <div className="flex gap-6 text-sm text-gray-400">
               <Link to="/privacy-policy" className="hover:text-white transition-colors">
                 Privacy Policy
-              </Link>
-              <Link to="/terms-conditions" className="hover:text-white transition-colors">
-                Terms & Conditions
               </Link>
               <Link to="/sitemap" className="hover:text-white transition-colors">
                 Sitemap

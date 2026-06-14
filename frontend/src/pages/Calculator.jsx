@@ -449,7 +449,7 @@ const Calculator = () => {
                 {/* Disclaimer */}
                 <div className="text-center pt-8 border-t border-gray-200">
                   <p className="text-xs text-gray-500 max-w-3xl mx-auto leading-relaxed">
-                    <strong>Disclaimer:</strong> Figures are estimated ranges based on 2026 national average tariffs and MNRE solar irradiance data. Actual results vary by location, installer, roof type, and DISCOM rates. Consult an MNRE-empanelled installer for a detailed site assessment.
+                    <strong>Disclaimer:</strong> Figures are estimated ranges based on 2026 national average tariffs and MNRE solar irradiance data. Actual results vary by location, installer, roof type, and DISCOM rates. Consult a UPNEDA / PM Surya Ghar approved installer for a detailed site assessment.
                   </p>
                 </div>
               </div>
