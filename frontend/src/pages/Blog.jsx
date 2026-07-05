@@ -5,6 +5,7 @@ import { Badge } from '../components/ui/badge';
 import { Button } from '../components/ui/button';
 import { Card, CardContent } from '../components/ui/card';
 import { blogArticles } from '../mock';
+import { submitToSheets } from '../lib/submitToSheets';
 
 // Formats a YYYY-MM-DD date into a friendly Indian English format.
 const formatDate = (d) =>
@@ -127,6 +128,7 @@ const BlogList = () => {
   const handleNewsletterSubmit = (e) => {
     e.preventDefault();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newsletterEmail)) return;
+    submitToSheets('newsletter', { email: newsletterEmail });
     setNewsletterSubmitted(true);
     setNewsletterEmail('');
   };

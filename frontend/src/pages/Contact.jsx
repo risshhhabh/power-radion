@@ -9,6 +9,7 @@ import { Textarea } from '../components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
 import { companyInfo } from '../mock';
 import { useToast } from '../hooks/use-toast';
+import { submitToSheets } from '../lib/submitToSheets';
 
 const Contact = () => {
   const { toast } = useToast();
@@ -39,6 +40,16 @@ const Contact = () => {
       return;
     }
     const firstName = formData.name.split(' ')[0];
+    submitToSheets('contact', {
+      name: formData.name,
+      phone: formData.phone,
+      email: formData.email,
+      pincode: formData.pincode,
+      city: formData.city,
+      monthlyBill: formData.monthlyBill,
+      systemType: formData.systemType,
+      message: formData.message,
+    });
     setSubmittedName(firstName);
     toast({
       title: "Message Sent!",

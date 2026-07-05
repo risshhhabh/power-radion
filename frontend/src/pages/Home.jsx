@@ -13,6 +13,7 @@ import {
   SelectValue,
 } from '../components/ui/select';
 import { toast } from 'sonner';
+import { submitToSheets } from '../lib/submitToSheets';
 import './SolarSystemIllustrations.css';
 import './HomeEditorial.css';
 
@@ -452,7 +453,15 @@ const Home = () => {
       return;
     }
     setSubmitting(true);
-    // Backend hookup coming in next iteration. For now, simulate success.
+    // Fire-and-forget POST to Google Sheets — success card still shows even if this fails.
+    submitToSheets('lead', {
+      name: form.name,
+      phone: form.phone,
+      email: form.email,
+      state: form.state,
+      city: form.city,
+      propertyType: form.propertyType,
+    });
     setTimeout(() => {
       setSubmitting(false);
       const firstName = form.name.split(' ')[0];

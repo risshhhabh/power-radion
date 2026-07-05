@@ -9,6 +9,7 @@ import { Label } from '../components/ui/label';
 import { Textarea } from '../components/ui/textarea';
 import { companyInfo } from '../mock';
 import { useToast } from '../hooks/use-toast';
+import { submitToSheets } from '../lib/submitToSheets';
 
 const ReferEarn = () => {
   const { toast } = useToast();
@@ -30,6 +31,13 @@ const ReferEarn = () => {
       return;
     }
     const firstName = form.name.split(' ')[0];
+    submitToSheets('referral', {
+      name: form.name,
+      mobile: form.mobile,
+      city: form.city,
+      network: form.network,
+      notes: form.notes,
+    });
     setSubmittedName(firstName);
     toast({
       title: 'Welcome to the Partner Programme! 🎉',
