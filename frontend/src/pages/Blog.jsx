@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowRight, ArrowLeft, Calendar, User, Clock } from 'lucide-react';
+import { ArrowRight, ArrowLeft, Calendar, User, Clock, CheckCircle2 } from 'lucide-react';
 import { Badge } from '../components/ui/badge';
 import { Button } from '../components/ui/button';
 import { Card, CardContent } from '../components/ui/card';
@@ -121,6 +121,15 @@ const BlogDetail = ({ article }) => {
 const BlogList = () => {
   const categories = ['All', 'Government Schemes', 'Pricing', 'Technical', 'Maintenance', 'Case Studies'];
   const [selectedCategory, setSelectedCategory] = React.useState('All');
+  const [newsletterEmail, setNewsletterEmail] = React.useState('');
+  const [newsletterSubmitted, setNewsletterSubmitted] = React.useState(false);
+
+  const handleNewsletterSubmit = (e) => {
+    e.preventDefault();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newsletterEmail)) return;
+    setNewsletterSubmitted(true);
+    setNewsletterEmail('');
+  };
 
   const filteredArticles = selectedCategory === 'All'
     ? blogArticles
@@ -249,23 +258,44 @@ const BlogList = () => {
       <section className="py-12 md:py-20 bg-primary text-white">
         <div className="container mx-auto px-4">
           <div className="max-w-2xl mx-auto text-center">
-            <h2 className="text-2xl md:text-4xl lg:text-5xl font-bold mb-3 md:mb-6">
-              Stay Updated
-            </h2>
-            <p className="text-base md:text-xl mb-6 md:mb-8 opacity-90">
-              Subscribe for the latest solar news, tips, and exclusive offers.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
-              <input
-                type="email"
-                placeholder="Enter your email"
-                className="flex-1 px-6 py-3 rounded-md text-foreground"
-                data-testid="newsletter-email"
-              />
-              <Button size="lg" variant="secondary" data-testid="newsletter-subscribe-btn">
-                Subscribe
-              </Button>
-            </div>
+            {newsletterSubmitted ? (
+              <div data-testid="newsletter-success" className="animate-scale-in">
+                <div className="w-16 h-16 rounded-full bg-white/15 text-white flex items-center justify-center mx-auto mb-4">
+                  <CheckCircle2 size={36} strokeWidth={2.2} />
+                </div>
+                <h2 className="text-2xl md:text-4xl font-bold mb-2">You&apos;re subscribed!</h2>
+                <p className="text-base md:text-lg opacity-90">
+                  We&apos;ll drop into your inbox with fresh solar insights — no spam, ever.
+                </p>
+              </div>
+            ) : (
+              <>
+                <h2 className="text-2xl md:text-4xl lg:text-5xl font-bold mb-3 md:mb-6">
+                  Stay Updated
+                </h2>
+                <p className="text-base md:text-xl mb-6 md:mb-8 opacity-90">
+                  Subscribe for the latest solar news, tips, and exclusive offers.
+                </p>
+                <form
+                  onSubmit={handleNewsletterSubmit}
+                  className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto"
+                  data-testid="newsletter-form"
+                >
+                  <input
+                    type="email"
+                    required
+                    placeholder="Enter your email"
+                    value={newsletterEmail}
+                    onChange={(e) => setNewsletterEmail(e.target.value)}
+                    className="flex-1 px-6 py-3 rounded-md text-foreground"
+                    data-testid="newsletter-email"
+                  />
+                  <Button type="submit" size="lg" variant="secondary" data-testid="newsletter-subscribe-btn">
+                    Subscribe
+                  </Button>
+                </form>
+              </>
+            )}
           </div>
         </div>
       </section>

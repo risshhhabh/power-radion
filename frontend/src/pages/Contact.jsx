@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Phone, Mail, MapPin, MessageCircle, Clock, Send } from 'lucide-react';
+import { Phone, Mail, MapPin, MessageCircle, Clock, Send, CheckCircle2, ArrowRight } from 'lucide-react';
 import { Badge } from '../components/ui/badge';
 import { Button } from '../components/ui/button';
 import { Card, CardContent } from '../components/ui/card';
@@ -12,6 +12,7 @@ import { useToast } from '../hooks/use-toast';
 
 const Contact = () => {
   const { toast } = useToast();
+  const [submittedName, setSubmittedName] = useState('');
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -33,13 +34,17 @@ const Contact = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Mock submission
-    console.log('Form submitted:', formData);
+    if (!formData.name || !formData.phone) {
+      toast({ title: 'Please fill your name and phone number.', variant: 'destructive' });
+      return;
+    }
+    const firstName = formData.name.split(' ')[0];
+    setSubmittedName(firstName);
     toast({
       title: "Message Sent!",
-      description: "Thank you for contacting us. We'll get back to you within 24 hours.",
+      description: `Thanks ${firstName}, we'll get back to you within 24 hours.`,
     });
-    // Reset form
+    // Reset form fields (kept so user can submit another)
     setFormData({
       name: '',
       phone: '',
@@ -51,6 +56,8 @@ const Contact = () => {
       message: ''
     });
   };
+
+  const resetSubmitted = () => setSubmittedName('');
 
   const handleWhatsApp = () => {
     window.open(`https://wa.me/${companyInfo.whatsapp.replace(/[^0-9]/g, '')}?text=Hi, I'm interested in solar installation`, '_blank');
@@ -81,8 +88,32 @@ const Contact = () => {
             <div className="lg:col-span-2">
               <Card>
                 <CardContent className="p-8">
+                  {submittedName ? (
+                    <div className="text-center py-6" data-testid="contact-form-success">
+                      <div className="w-20 h-20 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-6 animate-scale-in">
+                        <CheckCircle2 size={44} strokeWidth={2.2} />
+                      </div>
+                      <h3 className="text-3xl md:text-4xl font-light text-gray-900 mb-3">
+                        Thanks <span className="italic font-serif text-emerald-600">{submittedName}</span>!
+                      </h3>
+                      <p className="text-gray-600 text-base md:text-lg mb-2">
+                        Your enquiry has been submitted successfully.
+                      </p>
+                      <p className="text-gray-500 text-sm md:text-base mb-8 max-w-md mx-auto">
+                        Our team will call you within <strong>24 hours</strong> to discuss your solar requirement.
+                      </p>
+                      <Button
+                        variant="outline"
+                        onClick={resetSubmitted}
+                        data-testid="contact-form-submit-another"
+                      >
+                        Submit another enquiry
+                      </Button>
+                    </div>
+                  ) : (
+                  <>
                   <h2 className="text-3xl font-bold mb-6">Request Free Consultation</h2>
-                  <form onSubmit={handleSubmit} className="space-y-6">
+                  <form onSubmit={handleSubmit} className="space-y-6" data-testid="contact-form">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div>
                         <Label htmlFor="name">Full Name *</Label>
@@ -124,11 +155,10 @@ const Contact = () => {
                         />
                       </div>
                       <div>
-                        <Label htmlFor="pincode">Pincode *</Label>
+                        <Label htmlFor="pincode">Pincode</Label>
                         <Input
                           id="pincode"
                           name="pincode"
-                          required
                           value={formData.pincode}
                           onChange={handleInputChange}
                           placeholder="201001"
@@ -203,6 +233,8 @@ const Contact = () => {
                       Submit Inquiry
                     </Button>
                   </form>
+                  </>
+                  )}
                 </CardContent>
               </Card>
             </div>

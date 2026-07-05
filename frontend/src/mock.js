@@ -4,11 +4,16 @@ export const companyInfo = {
   name: "Radion Power",
   tagline: "Built on Trust. Powered by Light.",
   description: "India's trusted solar EPC partner — UPNEDA registered, PM Surya Ghar approved.",
-  location: "Serving Pan India",
+  location: "Ghaziabad, Uttar Pradesh",
   phone: "+91 98765 43210",
   whatsapp: "+91 98765 43210",
-  email: "info@radionpower.in",
-  address: "Corporate Office, Delhi NCR, India"
+  email: "powerradion@gmail.com",
+  address: "AO-35, Amrit Steel Compound, SSGT Road, Ghaziabad",
+  social: {
+    instagram: "https://www.instagram.com/radionpower",
+    facebook: "https://www.facebook.com/share/1LNYPNmJsQ/?mibextid=wwXIfr",
+    linkedin: "https://www.linkedin.com/company/cubloq/"
+  }
 };
 
 export const heroSlides = [

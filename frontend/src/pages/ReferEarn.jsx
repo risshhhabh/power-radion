@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { MessageCircle, ArrowRight, Check, Zap, Shield, Banknote, Clock, Lock, Gift, Users, Briefcase, Home as HomeIcon, GraduationCap, Heart, TrendingUp, Sparkles, Send } from 'lucide-react';
+import { MessageCircle, ArrowRight, Check, Zap, Shield, Banknote, Clock, Lock, Gift, Users, Briefcase, Home as HomeIcon, GraduationCap, Heart, TrendingUp, Sparkles, Send, CheckCircle2 } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Badge } from '../components/ui/badge';
 import { Card, CardContent } from '../components/ui/card';
@@ -12,6 +12,7 @@ import { useToast } from '../hooks/use-toast';
 
 const ReferEarn = () => {
   const { toast } = useToast();
+  const [submittedName, setSubmittedName] = useState('');
   const [form, setForm] = useState({
     name: '',
     mobile: '',
@@ -28,12 +29,16 @@ const ReferEarn = () => {
       toast({ title: 'Please fill all required fields', variant: 'destructive' });
       return;
     }
+    const firstName = form.name.split(' ')[0];
+    setSubmittedName(firstName);
     toast({
       title: 'Welcome to the Partner Programme! 🎉',
-      description: "Our team will reach out to you within 24 hours."
+      description: `Thanks ${firstName}, our team will reach out within 24 hours.`
     });
     setForm({ name: '', mobile: '', city: '', network: '', notes: '' });
   };
+
+  const resetSubmitted = () => setSubmittedName('');
 
   const handleWhatsApp = () => {
     const phone = companyInfo.whatsapp.replace(/[^0-9]/g, '');
@@ -250,6 +255,30 @@ const ReferEarn = () => {
 
             <Card className="shadow-2xl border-2 border-gray-100">
               <CardContent className="p-8 md:p-10">
+                {submittedName ? (
+                  <div className="text-center py-6" data-testid="partner-form-success">
+                    <div className="w-20 h-20 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-6 animate-scale-in">
+                      <CheckCircle2 size={44} strokeWidth={2.2} />
+                    </div>
+                    <h3 className="text-3xl md:text-4xl font-light text-gray-900 mb-3">
+                      Welcome, <span className="italic font-serif text-emerald-600">{submittedName}</span>!
+                    </h3>
+                    <p className="text-gray-600 text-base md:text-lg mb-2">
+                      You&apos;ve been added to the Radion Power Partner Programme.
+                    </p>
+                    <p className="text-gray-500 text-sm md:text-base mb-8 max-w-md mx-auto">
+                      Our partner team will call you within <strong>24 hours</strong> with your onboarding kit, referral link and commission details.
+                    </p>
+                    <Button
+                      variant="outline"
+                      onClick={resetSubmitted}
+                      data-testid="partner-form-submit-another"
+                    >
+                      Register another partner
+                    </Button>
+                  </div>
+                ) : (
+                <>
                 <form onSubmit={handleSubmit} className="space-y-5" data-testid="partner-join-form">
                   <div>
                     <Label htmlFor="name" className="text-base font-medium">Your name *</Label>
@@ -293,6 +322,8 @@ const ReferEarn = () => {
                     Chat with us on WhatsApp
                   </button>
                 </div>
+                </>
+                )}
               </CardContent>
             </Card>
           </div>

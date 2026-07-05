@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronRight, ArrowRight, ChevronLeft, ChevronRight as ChevRight, Phone, User, Mail, MapPin, Home as HomeIcon, Send, Star } from 'lucide-react';
+import { ChevronRight, ArrowRight, ChevronLeft, ChevronRight as ChevRight, Phone, User, Mail, MapPin, Home as HomeIcon, Send, Star, CheckCircle2 } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { Label } from '../components/ui/label';
@@ -124,6 +124,7 @@ const Home = () => {
     propertyType: '',
   });
   const [submitting, setSubmitting] = useState(false);
+  const [submittedName, setSubmittedName] = useState('');
 
   useEffect(() => {
     const handleScroll = () => {
@@ -454,10 +455,14 @@ const Home = () => {
     // Backend hookup coming in next iteration. For now, simulate success.
     setTimeout(() => {
       setSubmitting(false);
-      toast.success('Thanks ' + form.name.split(' ')[0] + '! Our solar advisor will call you within 24 hours.');
+      const firstName = form.name.split(' ')[0];
+      setSubmittedName(firstName);
+      toast.success('Thanks ' + firstName + '! Our solar advisor will call you within 24 hours.');
       setForm({ name: '', phone: '', email: '', city: '', state: '', propertyType: '' });
     }, 800);
   };
+
+  const resetSubmitted = () => setSubmittedName('');
 
   const active = systems[activeSystem];
 
@@ -619,6 +624,41 @@ const Home = () => {
 
             {/* Right form */}
             <div className="lg:col-span-7">
+              {submittedName ? (
+                <div
+                  className="lead-form bg-white/80 backdrop-blur-md rounded-3xl p-8 md:p-12 shadow-2xl border border-white text-center"
+                  data-testid="home-lead-form-success"
+                >
+                  <div className="w-20 h-20 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-6 animate-scale-in">
+                    <CheckCircle2 size={44} strokeWidth={2.2} />
+                  </div>
+                  <h3 className="text-3xl md:text-4xl font-light text-gray-900 mb-3">
+                    Thanks <span className="italic font-serif text-emerald-600">{submittedName}</span>!
+                  </h3>
+                  <p className="text-gray-600 text-base md:text-lg mb-2">
+                    Your consultation request has been received.
+                  </p>
+                  <p className="text-gray-500 text-sm md:text-base mb-8 max-w-md mx-auto">
+                    A senior solar advisor from Radion Power will call you within <strong>24 hours</strong> with your custom system design and PM Surya Ghar subsidy estimate.
+                  </p>
+                  <div className="flex flex-wrap gap-3 justify-center">
+                    <Button
+                      variant="outline"
+                      onClick={resetSubmitted}
+                      data-testid="lead-form-submit-another"
+                      className="rounded-xl"
+                    >
+                      Submit another enquiry
+                    </Button>
+                    <Link to="/calculator">
+                      <Button data-testid="lead-form-goto-calculator" className="rounded-xl">
+                        See my savings estimate
+                        <ArrowRight className="ml-2" size={16} />
+                      </Button>
+                    </Link>
+                  </div>
+                </div>
+              ) : (
               <form onSubmit={handleSubmit} className="lead-form bg-white/80 backdrop-blur-md rounded-3xl p-8 md:p-12 shadow-2xl border border-white" data-testid="home-lead-form">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">
@@ -740,6 +780,7 @@ const Home = () => {
                   By submitting, you agree to be contacted by Radion Power. We never spam.
                 </p>
               </form>
+              )}
             </div>
           </div>
         </div>
