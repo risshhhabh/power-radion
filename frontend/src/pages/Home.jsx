@@ -521,90 +521,6 @@ const Home = () => {
         </div>
       </section>
 
-      {/* ============ SYSTEM CAROUSEL ============ */}
-      <section className="py-12 md:py-20 lg:py-32 bg-gradient-to-b from-white to-gray-50">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16 fade-in-up">
-            <span className="text-sm uppercase tracking-[0.3em] text-primary font-semibold mb-4 block">(03 Systems)</span>
-            <h2 className="text-4xl md:text-6xl font-light text-gray-900">
-              We offer <span className="italic font-serif">smart</span> solar solutions.
-            </h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto mt-4">
-              Slide through the three architectures and pick the one that fits your roof.
-            </p>
-          </div>
-
-          <div className="max-w-7xl mx-auto fade-in-up">
-            <div className="system-carousel relative">
-              {/* Carousel arrows */}
-              <button
-                data-testid="system-carousel-prev"
-                onClick={goPrev}
-                aria-label="Previous system"
-                className="carousel-arrow carousel-arrow-left"
-              >
-                <ChevronLeft size={28} />
-              </button>
-              <button
-                data-testid="system-carousel-next"
-                onClick={goNext}
-                aria-label="Next system"
-                className="carousel-arrow carousel-arrow-right"
-              >
-                <ChevRight size={28} />
-              </button>
-
-              {/* Slide */}
-              <div className="carousel-slide bg-white rounded-3xl shadow-2xl p-4 sm:p-8 md:p-12 border border-gray-100" key={active.key}>
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 items-start">
-                  <div className="lg:col-span-1">
-                    <div className="flex items-baseline gap-3 mb-3">
-                      <span className="text-sm font-semibold" style={{ color: active.accent }}>/{active.number}</span>
-                      <span className="text-xs uppercase tracking-widest text-gray-400">{active.subtitle}</span>
-                    </div>
-                    <h3 className="text-4xl md:text-6xl font-bold mb-6 text-gray-900 leading-[0.95]">
-                      {active.title}
-                      <span className="block text-gray-400 font-light text-2xl md:text-3xl mt-2">Solar System</span>
-                    </h3>
-                    <p className="text-lg text-gray-600 mb-6 leading-relaxed">{active.description}</p>
-                    <div className="space-y-3">
-                      {active.perks.map((perk, i) => (
-                        <div key={i} className="flex items-center gap-3 p-3 rounded-lg" style={{ background: `${active.accent}15` }}>
-                          <div className="w-10 h-10 rounded-full text-white flex items-center justify-center font-bold flex-shrink-0" style={{ background: active.accent }}>{perk.mark}</div>
-                          <div>
-                            <div className="font-semibold text-gray-900">{perk.label}</div>
-                            <div className="text-sm text-gray-600">{perk.sub}</div>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="lg:col-span-2">
-                    {active.diagram}
-                  </div>
-                </div>
-              </div>
-
-              {/* Dots */}
-              <div className="carousel-dots">
-                {systems.map((s, i) => (
-                  <button
-                    key={s.key}
-                    data-testid={`system-carousel-dot-${i}`}
-                    onClick={() => setActiveSystem(i)}
-                    aria-label={`Show ${s.title}`}
-                    className={`carousel-dot ${i === activeSystem ? 'active' : ''}`}
-                  >
-                    <span className="dot-label">{s.title}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* ============ LEAD FORM ============ */}
       <section id="lead-form" className="py-14 md:py-24 lg:py-32 bg-gradient-to-br from-slate-50 via-white to-blue-50 relative overflow-hidden">
         <div className="absolute -top-20 -right-20 w-96 h-96 rounded-full bg-blue-300/25 blur-3xl"></div>
@@ -790,6 +706,90 @@ const Home = () => {
                 </p>
               </form>
               )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============ SYSTEM CAROUSEL ============ */}
+      <section className="py-12 md:py-20 lg:py-32 bg-gradient-to-b from-white to-gray-50">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16 fade-in-up">
+            <span className="text-sm uppercase tracking-[0.3em] text-primary font-semibold mb-4 block">(03 Systems)</span>
+            <h2 className="text-4xl md:text-6xl font-light text-gray-900">
+              We offer <span className="italic font-serif">smart</span> solar solutions.
+            </h2>
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto mt-4">
+              Slide through the three architectures and pick the one that fits your roof.
+            </p>
+          </div>
+
+          <div className="max-w-7xl mx-auto fade-in-up">
+            <div className="system-carousel relative">
+              {/* Carousel arrows */}
+              <button
+                data-testid="system-carousel-prev"
+                onClick={goPrev}
+                aria-label="Previous system"
+                className="carousel-arrow carousel-arrow-left"
+              >
+                <ChevronLeft size={28} />
+              </button>
+              <button
+                data-testid="system-carousel-next"
+                onClick={goNext}
+                aria-label="Next system"
+                className="carousel-arrow carousel-arrow-right"
+              >
+                <ChevRight size={28} />
+              </button>
+
+              {/* Slide */}
+              <div className="carousel-slide bg-white rounded-3xl shadow-2xl p-4 sm:p-8 md:p-12 border border-gray-100" key={active.key}>
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 items-start">
+                  <div className="lg:col-span-1">
+                    <div className="flex items-baseline gap-3 mb-3">
+                      <span className="text-sm font-semibold" style={{ color: active.accent }}>/{active.number}</span>
+                      <span className="text-xs uppercase tracking-widest text-gray-400">{active.subtitle}</span>
+                    </div>
+                    <h3 className="text-4xl md:text-6xl font-bold mb-6 text-gray-900 leading-[0.95]">
+                      {active.title}
+                      <span className="block text-gray-400 font-light text-2xl md:text-3xl mt-2">Solar System</span>
+                    </h3>
+                    <p className="text-lg text-gray-600 mb-6 leading-relaxed">{active.description}</p>
+                    <div className="space-y-3">
+                      {active.perks.map((perk, i) => (
+                        <div key={i} className="flex items-center gap-3 p-3 rounded-lg" style={{ background: `${active.accent}15` }}>
+                          <div className="w-10 h-10 rounded-full text-white flex items-center justify-center font-bold flex-shrink-0" style={{ background: active.accent }}>{perk.mark}</div>
+                          <div>
+                            <div className="font-semibold text-gray-900">{perk.label}</div>
+                            <div className="text-sm text-gray-600">{perk.sub}</div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="lg:col-span-2">
+                    {active.diagram}
+                  </div>
+                </div>
+              </div>
+
+              {/* Dots */}
+              <div className="carousel-dots">
+                {systems.map((s, i) => (
+                  <button
+                    key={s.key}
+                    data-testid={`system-carousel-dot-${i}`}
+                    onClick={() => setActiveSystem(i)}
+                    aria-label={`Show ${s.title}`}
+                    className={`carousel-dot ${i === activeSystem ? 'active' : ''}`}
+                  >
+                    <span className="dot-label">{s.title}</span>
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         </div>

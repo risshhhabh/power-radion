@@ -5,8 +5,8 @@ export const companyInfo = {
   tagline: "Built on Trust. Powered by Light.",
   description: "India's trusted solar EPC partner — UPNEDA registered, PM Surya Ghar approved.",
   location: "Ghaziabad, Uttar Pradesh",
-  phone: "+91 98765 43210",
-  whatsapp: "+91 98765 43210",
+  phone: "+91 93155 11653",
+  whatsapp: "+91 93155 11653",
   email: "powerradion@gmail.com",
   address: "AO-35, Amrit Steel Compound, SSGT Road, Ghaziabad",
   social: {
@@ -424,6 +424,118 @@ export const blogArticles = [
         heading: "The result",
         body: "First post-solar bill: ₹180 (fixed charges only). Annual saving projected at ₹78,000+. Payback period at the family's tariff slab: 2.7 years. The Vermas are exporting roughly 80 units back to the grid every month — and the JEE who inspected the system referred two neighbours to us."
       }
+    ]
+  },
+  {
+    id: 8,
+    title: "Best Solar Company in Ghaziabad — Radion Power (2026)",
+    excerpt: "Ghaziabad rooftops soak up ~5.2 kWh/m²/day. Here's why Radion Power is the highest-rated TATA Power Solar partner in the city, and how much a typical Indirapuram or Vaishali home saves.",
+    image: "https://images.unsplash.com/photo-1509391366360-2e959784a276?crop=entropy&cs=srgb&fm=jpg&q=85",
+    category: "Case Studies",
+    date: "2026-02-10",
+    author: "Radion Power Team",
+    readTime: "5 min read",
+    content: [
+      { heading: "Why Ghaziabad is ideal for rooftop solar", body: "With over 300 sunny days a year and PVVNL/MVVNL net-metering approvals under 20 days, Ghaziabad is one of the fastest-payback cities in North India. Average home saves ₹4,000–₹6,000/month post-installation." },
+      { heading: "Why Radion Power is the top-rated choice", body: "Local Ghaziabad HQ (AO-35, Amrit Steel Compound, SSGT Road), authorised TATA Power Solar dealer, in-house engineering team, PM Surya Ghar + UPNEDA subsidy desk that handles paperwork end-to-end, and pan-Ghaziabad next-day service response." },
+      { heading: "Typical Ghaziabad project", body: "A 3 kW system in Indirapuram/Vaishali/Kavi Nagar costs ~₹2,10,000. After ₹78,000 central + ₹30,000 UPNEDA subsidy your effective spend drops to ~₹1,02,000 — payback in under 3 years, then 22+ years of free power." },
+      { heading: "Talk to us", body: "Free site survey worth ₹2,500. Call +91 93155 11653 or fill our home lead form for a same-day callback." }
+    ]
+  },
+  {
+    id: 9,
+    title: "Best Solar Company in Delhi — Radion Power (2026)",
+    excerpt: "Delhi's BSES/TPDDL net-metering is one of the friendliest in India. Here's why Radion Power is the go-to solar EPC for South, West and East Delhi homes.",
+    image: "https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?crop=entropy&cs=srgb&fm=jpg&q=85",
+    category: "Case Studies",
+    date: "2026-02-08",
+    author: "Radion Power Team",
+    readTime: "5 min read",
+    content: [
+      { heading: "Delhi's solar sweet spot", body: "BSES Rajdhani, BSES Yamuna and Tata Power-DDL all offer smooth net metering. Combined with ~5 kWh/m²/day irradiance, Delhi households recover investment in 3–4 years." },
+      { heading: "Why homeowners in Delhi choose Radion Power", body: "Authorised TATA Power Solar partner with Delhi-NCR field teams, transparent proposals with no hidden charges, and full DISCOM paperwork done for you — from feasibility filing to net-meter inspection." },
+      { heading: "Typical Delhi savings", body: "A 3 kW rooftop in Saket, Dwarka, Rohini or Karol Bagh cuts monthly bills by ₹4,000–₹5,500. Delhi is also eligible for the ₹78,000 PM Surya Ghar central subsidy." },
+      { heading: "Book a free survey", body: "Call +91 93155 11653 or WhatsApp us. Radion Power serves all 11 Delhi districts." }
+    ]
+  },
+  {
+    id: 10,
+    title: "Best Solar Company in Noida — Radion Power (2026)",
+    excerpt: "Sectors 50, 62, 75, 78, 128 — Noida's high-rise societies and independent villas are going solar fast. Here's why Radion Power leads the pack.",
+    image: "https://images.unsplash.com/photo-1613665813446-82a78c468a1d?crop=entropy&cs=srgb&fm=jpg&q=85",
+    category: "Case Studies",
+    date: "2026-02-05",
+    author: "Radion Power Team",
+    readTime: "5 min read",
+    content: [
+      { heading: "Noida's rooftop solar boom", body: "PVVNL Noida circle has one of the fastest technical feasibility approval cycles (under 15 days). Independent villas in Sector 44/50/93 and society common-area systems are both booming." },
+      { heading: "Why Radion Power", body: "Ghaziabad-based team means Noida is our next-door territory — we typically survey within 24 hours of enquiry. Authorised TATA Power Solar partner. Full PM Surya Ghar + ₹30,000 UPNEDA subsidy handling." },
+      { heading: "Society & apartment solar", body: "RWAs get ₹18,000/kW for common-area installations with no upper cap. We've done end-to-end solar for society lifts, water pumps and lobby lighting across Noida." },
+      { heading: "Get a Noida-specific quote", body: "Call +91 93155 11653 or fill the home lead form. Free 60-min site inspection." }
+    ]
+  },
+  {
+    id: 11,
+    title: "Best Solar Company in Faridabad — Radion Power (2026)",
+    excerpt: "Faridabad's industrial and residential sectors both save massively on solar. Here's the Radion Power advantage in DHBVN territory.",
+    image: "https://images.unsplash.com/photo-1558449028-b53a39d100fc?crop=entropy&cs=srgb&fm=jpg&q=85",
+    category: "Case Studies",
+    date: "2026-02-02",
+    author: "Radion Power Team",
+    readTime: "4 min read",
+    content: [
+      { heading: "Faridabad solar landscape", body: "DHBVN offers structured net metering across Faridabad sectors and NIT areas. Solar payback here is typically 3.5–4 years for residential and even faster for MSME units." },
+      { heading: "Why Radion Power", body: "Authorised TATA Power Solar EPC with Haryana state solar policy expertise, PM Surya Ghar approved vendor, and end-to-end AMC coverage across Faridabad." },
+      { heading: "Residential + industrial", body: "From 2 kW rooftops in Sector 15 homes to 100+ kW installs on Faridabad factory sheds, our design team optimises for your roof, load profile and Haryana tariff slabs." },
+      { heading: "Enquire today", body: "Free site survey. Call +91 93155 11653 or WhatsApp — we service all Faridabad sectors including Ballabgarh and Greater Faridabad." }
+    ]
+  },
+  {
+    id: 12,
+    title: "Best Solar Company in Uttar Pradesh — Radion Power (2026)",
+    excerpt: "From Lucknow to Meerut, Kanpur to Varanasi — UP is India's fastest-growing solar market. Here's why Radion Power is the state's most trusted EPC.",
+    image: "https://images.unsplash.com/photo-1497440001374-f26997328c1b?crop=entropy&cs=srgb&fm=jpg&q=85",
+    category: "Case Studies",
+    date: "2026-01-30",
+    author: "Radion Power Team",
+    readTime: "5 min read",
+    content: [
+      { heading: "UP's ₹1,08,000 stacked subsidy", body: "Uttar Pradesh residents get the ₹78,000 PM Surya Ghar central subsidy PLUS an extra ₹30,000 from UPNEDA — total benefit up to ₹1,08,000 on a 3 kW system. No other state comes close." },
+      { heading: "Why Radion Power", body: "UPNEDA-registered, PM Surya Ghar approved, headquartered in Ghaziabad. We handle UPPCL / MVVNL / PVVNL / DVVNL / PuVVNL — every UP DISCOM. In-house team, TATA Power Solar panels only, 25–30 year performance warranty." },
+      { heading: "Cities we serve", body: "Lucknow, Kanpur, Ghaziabad, Noida, Agra, Varanasi, Meerut, Bareilly, Prayagraj, Moradabad, Aligarh, Gorakhpur, Saharanpur — plus every Tier-2 and Tier-3 UP town." },
+      { heading: "Call us", body: "+91 93155 11653 for a free UP-specific solar consultation with subsidy paperwork handled end-to-end." }
+    ]
+  },
+  {
+    id: 13,
+    title: "Best Solar Company in Haryana — Radion Power (2026)",
+    excerpt: "Gurugram, Faridabad, Panipat, Karnal — Haryana is going solar. Here's why Radion Power is the state's leading TATA Power Solar EPC.",
+    image: "https://images.unsplash.com/photo-1668097613572-40b7c11c8727?crop=entropy&cs=srgb&fm=jpg&q=85",
+    category: "Case Studies",
+    date: "2026-01-27",
+    author: "Radion Power Team",
+    readTime: "4 min read",
+    content: [
+      { heading: "Haryana solar policy", body: "HAREDA + DHBVN/UHBVN provide streamlined net metering. Combined with PM Surya Ghar ₹78,000, Haryana residents typically recover their investment in 3–4 years." },
+      { heading: "Why Radion Power", body: "Authorised TATA Power Solar dealer with Haryana field teams, in-house engineering, transparent pricing, and full HAREDA + PM Surya Ghar subsidy paperwork handled for you." },
+      { heading: "Cities we serve", body: "Gurugram, Faridabad, Panipat, Karnal, Hisar, Rohtak, Ambala, Sonipat, Panchkula, Yamunanagar — plus rural Haryana." },
+      { heading: "Get a Haryana-specific quote", body: "Free site survey. Call +91 93155 11653 or submit the home lead form." }
+    ]
+  },
+  {
+    id: 14,
+    title: "Best Solar Company in Uttarakhand — Radion Power (2026)",
+    excerpt: "Dehradun, Haridwar, Rishikesh — the hills and plains of Uttarakhand are excellent for solar. Here's the Radion Power advantage.",
+    image: "https://images.unsplash.com/photo-1624397640148-949b1732bb0a?crop=entropy&cs=srgb&fm=jpg&q=85",
+    category: "Case Studies",
+    date: "2026-01-24",
+    author: "Radion Power Team",
+    readTime: "4 min read",
+    content: [
+      { heading: "Uttarakhand's solar potential", body: "UPCL offers straightforward net metering, and hill towns like Dehradun and Nainital get excellent winter irradiance. UREDA supports rooftop solar programmes across the state." },
+      { heading: "Why Radion Power", body: "Ghaziabad-based team with regular Uttarakhand deployments. Authorised TATA Power Solar partner. All-weather panels rated for hill/monsoon conditions. Full PM Surya Ghar subsidy paperwork end-to-end." },
+      { heading: "Cities we serve", body: "Dehradun, Haridwar, Rishikesh, Roorkee, Haldwani, Nainital, Rudrapur, Kashipur, Kotdwar — plus remote villages via off-grid systems." },
+      { heading: "Book your site visit", body: "Call +91 93155 11653 or WhatsApp. Free consultation includes Uttarakhand-specific tariff analysis and payback projection." }
     ]
   }
 ];
